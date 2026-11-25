@@ -34,9 +34,16 @@ const PopupForm = () => {
         };
     }, [location.pathname]);
 
-    const closePopup = () => {
+    const closePopup = (e) => {
+        if (e && typeof e.stopPropagation === 'function') {
+            e.stopPropagation();
+        }
         setIsOpen(false);
-        sessionStorage.setItem('hasSeenPopup', 'true');
+        try {
+            sessionStorage.setItem('hasSeenPopup', 'true');
+        } catch {
+            // Ignore storage errors in restricted environments
+        }
     };
 
     useEffect(() => {
@@ -92,7 +99,12 @@ const PopupForm = () => {
     return (
         <AnimatePresence>
             {isOpen && (
-                <div 
+                <motion.div
+                    key="popup-modal"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
                     role="region"
                     aria-label="Advisory Consultation Modal"
@@ -102,10 +114,7 @@ const PopupForm = () => {
                     </div>
 
                     {/* Dark Glass Backdrop */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                    <div
                         onClick={closePopup}
                         className="absolute inset-0 bg-[#020510]/80 backdrop-blur-md"
                         aria-hidden="true"
@@ -118,7 +127,8 @@ const PopupForm = () => {
                         initial={{ opacity: 0, scale: 0.95, y: 15 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 15 }}
-                        className="relative w-full max-w-md rounded-[2.5rem] bg-[#090f24] border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.15)] overflow-hidden text-white"
+                        onClick={(e) => e.stopPropagation()}
+                        className="relative z-10 w-full max-w-md rounded-[2.5rem] bg-[#090f24] border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.15)] overflow-hidden text-white"
                     >
                         {/* Glow ambient */}
                         <div className="absolute top-0 right-0 w-36 h-36 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none"></div>
@@ -128,7 +138,7 @@ const PopupForm = () => {
                             type="button"
                             onClick={closePopup}
                             aria-label="Close dialog"
-                            className="absolute top-6 right-6 p-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-slate-400 hover:text-white transition-colors z-10 cursor-pointer"
+                            className="absolute top-6 right-6 p-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-slate-400 hover:text-white transition-colors z-30 cursor-pointer"
                         >
                             <X size={18} />
                         </button>
@@ -233,7 +243,7 @@ const PopupForm = () => {
                             </div>
                         </div>
                     </motion.div>
-                </div>
+                </motion.div>
             )}
         </AnimatePresence>
     );
