@@ -63,7 +63,7 @@ const HeroSection = () => {
   const currentStrat = strategies[activeTab];
 
   return (
-    <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-14 md:pt-36 md:pb-16 overflow-hidden bg-[#050814]">
+    <section className="relative pt-36 pb-12 sm:pt-40 sm:pb-14 md:pt-44 md:pb-16 overflow-hidden bg-[#050814]">
       {/* Masked Architectural Cyber Grid */}
       <div
         className="absolute inset-0 cyber-grid opacity-35 pointer-events-none"
