@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../Firebase';
-import { 
-  Menu, X, ShieldCheck, ChevronDown, Zap, 
+import {
+  Menu, X, ShieldCheck, ChevronDown, Zap,
   ArrowUpRight, Play, Pause, Sun, Moon,
-  Layers, Lock, CreditCard, Sparkles
+  Layers, Lock, CreditCard
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnimation } from '../context/AnimationContext';
@@ -66,275 +66,284 @@ const Navbar = () => {
         <MarketTicker />
       </div>
 
-      {/* Floating Island Header Bar */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-center">
+      {/* Multyfi-Style Floating Frosted Pill Header */}
+      <div className="w-full max-w-[1280px] mx-auto px-2 sm:px-4 md:px-6 pt-2 md:pt-3.5 flex justify-center">
         <motion.nav
           layout
-          transition={{ type: "spring", stiffness: 350, damping: 25 }}
-          className={`pointer-events-auto w-full transition-all duration-300 rounded-2xl md:rounded-3xl ${
-            isScrolled
-              ? 'bg-[#080d1a]/85 backdrop-blur-2xl border border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8),0_0_20px_rgba(59,130,246,0.15)] px-4 py-3 md:px-6'
-              : 'bg-[#0a0f23]/60 backdrop-blur-xl border border-white/[0.08] px-4 py-3.5 md:px-6 shadow-xl'
-          }`}
+          transition={{ type: "spring", stiffness: 360, damping: 28 }}
+          className={`pointer-events-auto w-full transition-all duration-300 backdrop-blur-md rounded-[20px] md:rounded-[33px] px-3.5 sm:px-6 lg:px-9 ${
+            isScrolled ? 'h-14 md:h-[64px]' : 'h-14 md:h-[68px]'
+          } flex items-center justify-between`}
+          style={{
+            backgroundColor: 'var(--bg-header)',
+            border: '1px solid var(--border-header)',
+            boxShadow: 'var(--shadow-header)',
+          }}
         >
-          <div className="flex items-center justify-between">
-            {/* Brand Identity */}
-            <Link to="/" className="flex items-center gap-3 group cursor-pointer">
-              <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 p-0.5 shadow-lg shadow-blue-500/20 group-hover:shadow-cyan-500/30 transition-all duration-300">
-                <div className="w-full h-full bg-[#070b18] rounded-[10px] flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-transparent"></div>
-                  {/* Candlestick emblem */}
-                  <div className="flex items-end gap-1 h-5 relative z-10">
-                    <span className="w-1 h-3 bg-cyan-400 rounded-sm"></span>
-                    <span className="w-1 h-5 bg-emerald-400 rounded-sm shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-                    <span className="w-1 h-3.5 bg-blue-500 rounded-sm"></span>
+          {/* Left: Mobile Drawer Trigger + Brand Identity */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-2 rounded-xl transition-colors cursor-pointer"
+              style={{
+                color: 'var(--text-primary)',
+                backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,43,0.05)',
+              }}
+              aria-label={isOpen ? "Close main menu" : "Open main menu"}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+
+            <Link to="/" className="flex items-center gap-2.5 group cursor-pointer">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] p-[1.5px] shadow-sm">
+                <div className="w-full h-full bg-[#0F172B] rounded-[10px] flex items-center justify-center">
+                  <div className="flex items-end gap-0.5 h-4">
+                    <span className="w-1 h-2.5 bg-[#2EB2B6] rounded-sm" />
+                    <span className="w-1 h-4 bg-[#00A76F] rounded-sm" />
+                    <span className="w-1 h-3 bg-[#6E74E6] rounded-sm" />
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-col">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg md:text-xl font-black tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+                <div className="flex items-baseline gap-1 font-barlow">
+                  <span
+                    className="text-base sm:text-lg font-extrabold tracking-tight transition-colors"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
                     RESEARCH
                   </span>
-                  <span className="text-lg md:text-xl font-black tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                  <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#2EB2B6]">
                     INVESTMENT
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[9px] font-mono text-slate-400 tracking-wider uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div className="hidden sm:flex items-center gap-1.5 text-[9.5px] font-mono-num tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00A76F]" />
                   <span>SEBI RA: INH000009427</span>
                 </div>
               </div>
             </Link>
+          </div>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-1 bg-white/[0.04] p-1.5 rounded-2xl border border-white/[0.06] backdrop-blur-md">
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.href;
+          {/* Center: Clean Horizontal Nav Links (Multyfi Style with Active Bottom Indicator) */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
 
-                if (link.name === 'Research') {
-                  return (
-                    <div
-                      key={link.name}
-                      className="relative"
-                      onMouseEnter={() => setIsServicesHovered(true)}
-                      onMouseLeave={() => setIsServicesHovered(false)}
+              if (link.name === 'Research') {
+                return (
+                  <div
+                    key={link.name}
+                    className="relative"
+                    onMouseEnter={() => setIsServicesHovered(true)}
+                    onMouseLeave={() => setIsServicesHovered(false)}
+                  >
+                    <button
+                      type="button"
+                      className={`pb-0.5 text-[14px] font-semibold flex items-center gap-1 border-b transition-colors cursor-pointer ${
+                        isActive || isServicesHovered
+                          ? 'text-[#0D9488] border-[#0D9488]'
+                          : 'border-transparent hover:text-[#0D9488]'
+                      }`}
+                      style={!isActive && !isServicesHovered ? { color: 'var(--text-secondary)' } : undefined}
+                      aria-expanded={isServicesHovered}
+                      aria-haspopup="true"
                     >
-                      <button
-                        className={`px-4 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all cursor-pointer ${
-                          isActive || isServicesHovered
-                            ? 'text-cyan-400 bg-white/[0.08]'
-                            : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                        }`}
-                        aria-expanded={isServicesHovered}
-                        aria-haspopup="true"
-                      >
-                        <span>Research</span>
-                        <ChevronDown
-                          size={13}
-                          className={`transition-transform duration-200 ${isServicesHovered ? 'rotate-180 text-cyan-400' : ''}`}
-                        />
-                      </button>
+                      <span>Research</span>
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${isServicesHovered ? 'rotate-180 text-[#0D9488]' : ''}`}
+                      />
+                    </button>
 
-                      {/* Mega Dropdown for Services */}
-                      <AnimatePresence>
-                        {isServicesHovered && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                            transition={{ duration: 0.18 }}
-                            className="absolute top-full left-0 mt-2 w-80 p-2.5 rounded-2xl bg-[#0b1224]/95 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_20px_rgba(6,182,212,0.15)] backdrop-blur-2xl z-50"
+                    <AnimatePresence>
+                      {isServicesHovered && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                          transition={{ duration: 0.16 }}
+                          className="absolute top-full left-0 mt-3 w-80 p-2.5 rounded-2xl m-card z-50"
+                        >
+                          <div
+                            className="px-3 py-2 border-b flex items-center justify-between"
+                            style={{ borderColor: 'var(--border-subtle)' }}
                           >
-                            <div className="px-3 py-2 border-b border-white/[0.06] flex items-center justify-between">
-                              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">Research Services</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                              Research Desks
+                            </span>
+                            <Link
+                              to="/services"
+                              onClick={() => setIsServicesHovered(false)}
+                              className="text-[11px] font-semibold hover:text-[#0D9488] flex items-center gap-0.5"
+                              style={{ color: 'var(--text-muted)' }}
+                            >
+                              View All <ArrowUpRight size={11} />
+                            </Link>
+                          </div>
+
+                          <div className="mt-1 space-y-1">
+                            {services.length > 0 ? (
+                              services.map((s) => (
+                                <Link
+                                  key={s.id}
+                                  to={`/services/${s.id}`}
+                                  onClick={() => setIsServicesHovered(false)}
+                                  className="block p-2.5 rounded-xl transition-colors group hover:bg-[#2EB2B6]/10"
+                                >
+                                  <div className="flex items-center justify-between">
+                                    <p
+                                      className="text-xs font-bold group-hover:text-[#0D9488] transition-colors"
+                                      style={{ color: 'var(--text-primary)' }}
+                                    >
+                                      {s.title}
+                                    </p>
+                                    <ArrowUpRight size={12} className="text-[#2EB2B6]" />
+                                  </div>
+                                  {s.shortDesc && (
+                                    <p className="text-[11px] line-clamp-1 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                                      {s.shortDesc}
+                                    </p>
+                                  )}
+                                </Link>
+                              ))
+                            ) : (
                               <Link
                                 to="/services"
                                 onClick={() => setIsServicesHovered(false)}
-                                className="text-[10px] text-slate-400 hover:text-white flex items-center gap-0.5"
+                                className="block p-3 text-xs font-semibold text-center hover:text-[#0D9488]"
+                                style={{ color: 'var(--text-secondary)' }}
                               >
-                                View All <ArrowUpRight size={10} />
+                                Explore Research Desks
                               </Link>
-                            </div>
-
-                            <div className="mt-1 space-y-1">
-                              {services.length > 0 ? (
-                                services.map((s) => (
-                                  <Link
-                                    key={s.id}
-                                    to={`/services/${s.id}`}
-                                    onClick={() => setIsServicesHovered(false)}
-                                    className="block p-2.5 rounded-xl hover:bg-white/[0.06] transition-colors group"
-                                  >
-                                    <div className="flex items-center justify-between">
-                                      <p className="text-xs font-bold text-white group-hover:text-cyan-400 transition-colors">
-                                        {s.title}
-                                      </p>
-                                      <ArrowUpRight size={12} className="text-slate-500 group-hover:text-cyan-400 transition-colors" />
-                                    </div>
-                                    {s.shortDesc && (
-                                      <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
-                                        {s.shortDesc}
-                                      </p>
-                                    )}
-                                  </Link>
-                                ))
-                              ) : (
-                                <Link
-                                  to="/services"
-                                  onClick={() => setIsServicesHovered(false)}
-                                  className="block p-3 text-xs text-slate-300 hover:text-white text-center"
-                                >
-                                  Explore Research Desk
-                                </Link>
-                              )}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
-                      isActive
-                        ? 'text-cyan-400 bg-white/[0.08]'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 );
-              })}
+              }
 
-              {/* Legal & Compliance Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setIsPoliciesHovered(true)}
-                onMouseLeave={() => setIsPoliciesHovered(false)}
-              >
-                <button
-                  className={`px-4 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all cursor-pointer ${
-                    isPoliciesHovered
-                      ? 'text-cyan-400 bg-white/[0.08]'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+              return (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className={`pb-0.5 text-[14px] font-semibold border-b transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[#0D9488] border-[#0D9488]'
+                      : 'border-transparent hover:text-[#0D9488]'
                   }`}
-                  aria-expanded={isPoliciesHovered}
-                  aria-haspopup="true"
+                  style={!isActive ? { color: 'var(--text-secondary)' } : undefined}
                 >
-                  <span>Compliance</span>
-                  <ChevronDown
-                    size={13}
-                    className={`transition-transform duration-200 ${isPoliciesHovered ? 'rotate-180 text-cyan-400' : ''}`}
-                  />
-                </button>
+                  {link.name}
+                </Link>
+              );
+            })}
 
-                <AnimatePresence>
-                  {isPoliciesHovered && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute top-full right-0 mt-2 w-64 p-2 rounded-2xl bg-[#0b1224]/95 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl z-50"
-                    >
-                      <div className="space-y-1">
-                        {policyLinks.map((p, idx) => {
-                          const Icon = p.icon;
-                          return (
-                            <Link
-                              key={idx}
-                              to={p.href}
-                              onClick={() => setIsPoliciesHovered(false)}
-                              className={`flex items-center gap-2.5 p-2 rounded-xl text-xs font-medium transition-all ${
-                                p.highlight
-                                  ? 'bg-gradient-to-r from-blue-600/30 to-cyan-600/20 text-cyan-300 hover:from-blue-600/40 hover:to-cyan-600/30 border border-cyan-500/30'
-                                  : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
-                              }`}
-                            >
-                              <Icon size={14} className={p.highlight ? 'text-cyan-400' : 'text-slate-400'} />
-                              <span>{p.name}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center gap-2.5">
-              {/* Dark / Light Theme Toggle Button */}
+            {/* Compliance Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsPoliciesHovered(true)}
+              onMouseLeave={() => setIsPoliciesHovered(false)}
+            >
               <button
-                onClick={toggleTheme}
-                title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-cyan-400 transition-all cursor-pointer flex items-center justify-center"
-                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                type="button"
+                className={`pb-0.5 text-[14px] font-semibold flex items-center gap-1 border-b transition-colors cursor-pointer ${
+                  isPoliciesHovered
+                    ? 'text-[#0D9488] border-[#0D9488]'
+                    : 'border-transparent hover:text-[#0D9488]'
+                }`}
+                style={!isPoliciesHovered ? { color: 'var(--text-secondary)' } : undefined}
+                aria-expanded={isPoliciesHovered}
+                aria-haspopup="true"
               >
-                {isDark ? (
-                  <Sun size={15} className="text-amber-400 animate-pulse" />
-                ) : (
-                  <Moon size={15} className="text-blue-600" />
+                <span>Compliance</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-200 ${isPoliciesHovered ? 'rotate-180 text-[#0D9488]' : ''}`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {isPoliciesHovered && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute top-full right-0 mt-3 w-64 p-2 rounded-2xl m-card z-50"
+                  >
+                    <div className="space-y-1">
+                      {policyLinks.map((p, idx) => {
+                        const Icon = p.icon;
+                        return (
+                          <Link
+                            key={idx}
+                            to={p.href}
+                            onClick={() => setIsPoliciesHovered(false)}
+                            className={`flex items-center gap-2.5 p-2 rounded-xl text-xs font-semibold transition-all ${
+                              p.highlight
+                                ? 'bg-[#2EB2B6]/12 text-[#0D9488] hover:bg-[#2EB2B6]/20 border border-[#2EB2B6]/30'
+                                : 'hover:bg-[#2EB2B6]/10 hover:text-[#0D9488]'
+                            }`}
+                            style={!p.highlight ? { color: 'var(--text-secondary)' } : undefined}
+                          >
+                            <Icon size={14} className={p.highlight ? 'text-[#2EB2B6]' : 'opacity-70'} />
+                            <span>{p.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
                 )}
-              </button>
-
-              {/* Motion Toggle for Accessibility */}
-              <button
-                onClick={toggleAnimation}
-                title={isPaused ? "Resume subtle animations" : "Pause animations (WCAG)"}
-                className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-400 hover:text-white transition-all cursor-pointer"
-                aria-label={isPaused ? "Resume animations" : "Pause animations"}
-              >
-                {isPaused ? <Play size={15} /> : <Pause size={15} />}
-              </button>
-
-              <Link
-                to="/payment"
-                className="relative group overflow-hidden px-5 py-2.5 rounded-xl font-bold text-xs text-white transition-all duration-300 cursor-pointer shadow-lg shadow-blue-600/20 hover:shadow-cyan-500/30"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 group-hover:opacity-90 transition-opacity"></div>
-                <div className="absolute -inset-px rounded-xl border border-white/20"></div>
-                <span className="relative z-10 flex items-center gap-1.5 tracking-wide">
-                  <Sparkles size={13} className="text-cyan-300 animate-pulse" />
-                  <span>ACTIVATE RESEARCH</span>
-                </span>
-              </Link>
+              </AnimatePresence>
             </div>
+          </nav>
 
-            {/* Mobile Menu Actions */}
-            <div className="flex lg:hidden items-center gap-2">
-              {/* Mobile Dark/Light Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-xl bg-white/[0.06] border border-white/10 text-white cursor-pointer"
-                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-              >
-                {isDark ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-500" />}
-              </button>
+          {/* Right Actions: Theme Switch, Motion Toggle & Multyfi Teal CTA */}
+          <div className="flex items-center gap-2">
+            {/* Dark / Light Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center hover:border-[#2EB2B6]"
+              style={{
+                backgroundColor: 'var(--bg-paper)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+              aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {isDark ? <Sun size={15} className="text-[#FFB900]" /> : <Moon size={15} className="text-[#45556C]" />}
+            </button>
 
-              <Link
-                to="/payment"
-                className="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-md shadow-blue-600/30"
-              >
-                Pay Now
-              </Link>
+            {/* Accessibility Motion Toggle */}
+            <button
+              type="button"
+              onClick={toggleAnimation}
+              title={isPaused ? "Resume animations" : "Pause animations (WCAG)"}
+              className="hidden sm:flex p-2 rounded-xl border transition-all cursor-pointer items-center justify-center hover:border-[#2EB2B6]"
+              style={{
+                backgroundColor: 'var(--bg-paper)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+              aria-label={isPaused ? "Resume animations" : "Pause animations"}
+            >
+              {isPaused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
 
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="p-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white focus:outline-none"
-                aria-label={isOpen ? "Close main menu" : "Open main menu"}
-                aria-expanded={isOpen}
-              >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
+            {/* Primary Multyfi-Style Teal CTA Button */}
+            <Link
+              to="/payment"
+              className="px-3.5 py-2 md:px-4 md:py-2 rounded-[10px] md:rounded-[12px] bg-[#2EB2B6] hover:bg-[#279A9D] text-white font-bold text-[12.5px] md:text-[13.5px] shadow-[0_4px_10px_rgba(46,178,182,0.28)] transition-all whitespace-nowrap cursor-pointer"
+            >
+              Pay / Activate
+            </Link>
           </div>
         </motion.nav>
       </div>
@@ -343,59 +352,64 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden pointer-events-auto px-4 pb-4"
+            className="lg:hidden pointer-events-auto px-3 pt-2"
           >
-            <div className="max-w-7xl mx-auto rounded-3xl bg-[#0b1224]/98 border border-white/10 p-5 shadow-2xl backdrop-blur-2xl text-white">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="max-w-[1280px] mx-auto rounded-3xl m-card p-5">
+              <div
+                className="flex items-center justify-between pb-3.5 border-b"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-[#00A76F]" />
+                  <span className="text-xs font-mono-num text-[#0D9488] font-bold uppercase tracking-wider">
                     SEBI RA: INH000009427
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={toggleTheme}
-                    className="p-1.5 rounded-lg bg-white/[0.08] text-xs flex items-center gap-1"
-                  >
-                    {isDark ? <Sun size={12} className="text-amber-400" /> : <Moon size={12} />}
-                    <span>{isDark ? "Light" : "Dark"}</span>
-                  </button>
-                  <button
-                    onClick={toggleAnimation}
-                    className="text-xs text-slate-400 hover:text-white flex items-center gap-1 px-2 py-1 rounded bg-white/[0.05]"
-                  >
-                    {isPaused ? <Play size={12} /> : <Pause size={12} />}
-                    <span>{isPaused ? "Play" : "Pause"}</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={toggleAnimation}
+                  className="text-xs px-2.5 py-1 rounded-lg border flex items-center gap-1 cursor-pointer"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                >
+                  {isPaused ? <Play size={12} /> : <Pause size={12} />}
+                  <span>{isPaused ? "Play" : "Pause"}</span>
+                </button>
               </div>
 
-              <div className="py-4 space-y-2">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/[0.06] transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+              <div className="py-3 space-y-1">
+                {navLinks.map((link) => {
+                  const isActive = location.pathname === link.href;
+                  return (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        isActive ? 'bg-[#2EB2B6]/12 text-[#0D9488]' : 'hover:bg-[#2EB2B6]/10'
+                      }`}
+                      style={!isActive ? { color: 'var(--text-primary)' } : undefined}
+                    >
+                      {link.name}
+                    </Link>
+                  );
+                })}
 
-                <div className="pt-3 border-t border-white/10">
-                  <p className="px-4 text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">Compliance & Policies</p>
+                <div className="pt-3 mt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <p className="px-3 text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
+                    Compliance &amp; Policies
+                  </p>
                   <div className="grid grid-cols-2 gap-2">
                     {policyLinks.map((p, idx) => (
                       <Link
                         key={idx}
                         to={p.href}
                         onClick={() => setIsOpen(false)}
-                        className="px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] transition-colors"
+                        className="px-3 py-2 rounded-xl text-xs font-medium border transition-colors hover:border-[#2EB2B6] hover:text-[#0D9488]"
+                        style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                       >
                         {p.name}
                       </Link>
@@ -407,7 +421,7 @@ const Navbar = () => {
                   <Link
                     to="/payment"
                     onClick={() => setIsOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-xl shadow-blue-600/30"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl m-btn-teal text-sm"
                   >
                     <CreditCard size={16} />
                     <span>Instant Advisory Activation</span>

@@ -43,126 +43,133 @@ const AdminSignUp = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#020617] flex items-center justify-center p-6 relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-blue-600/10 blur-[150px] rounded-full"></div>
-      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-indigo-600/10 blur-[150px] rounded-full"></div>
-      
+    <main className="min-h-screen m-section-default flex items-center justify-center p-6 relative overflow-hidden">
+      <div className="absolute inset-0 multyfi-hero-aura pointer-events-none" />
+      <div className="absolute inset-0 multyfi-grid opacity-55 pointer-events-none" />
+
       <div className="max-w-md w-full relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-10"
+          className="text-center mb-8"
         >
-          <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-blue-900/40 mx-auto mb-6">
-            <UserPlus size={32} />
+          <div className="w-14 h-14 bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-5">
+            <UserPlus size={28} />
           </div>
-          <h1 className="text-3xl font-black text-white tracking-tight mb-2">
-            Admin <span className="text-blue-500">Sign Up</span>
+          <h1 className="text-3xl font-extrabold font-barlow tracking-tight mb-1.5" style={{ color: 'var(--text-primary)' }}>
+            Admin <span className="text-[#2EB2B6]">Sign Up</span>
           </h1>
-          <p className="text-slate-400 font-medium">Create a new administrative account</p>
+          <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
+            Create a new administrative account
+          </p>
         </motion.div>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-[#0f172a]/80 backdrop-blur-xl p-10 rounded-[2.5rem] border border-slate-800 shadow-2xl"
+          className="m-card m-top-accent p-8 sm:p-9 rounded-[28px]"
         >
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Full Name</label>
-              <div className="relative group">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors" size={18} />
-                <input 
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider block" style={{ color: 'var(--text-secondary)' }}>
+                Full Name
+              </label>
+              <div className="relative">
+                <User className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" size={17} />
+                <input
                   type="text"
                   name="fullName"
                   placeholder="Master Admin"
                   onChange={handleInputChange}
                   required
-                  className="w-full bg-slate-900/50 border border-slate-800 rounded-xl py-4 pl-12 pr-4 text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none"
+                  className="m-input py-3.5 pl-11 pr-4 text-sm font-medium"
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
-              <div className="relative group">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors" size={18} />
-                <input 
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider block" style={{ color: 'var(--text-secondary)' }}>
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" size={17} />
+                <input
                   type="email"
                   name="email"
                   placeholder="admin@researchinvestment.com"
                   onChange={handleInputChange}
                   required
-                  className="w-full bg-slate-900/50 border border-slate-800 rounded-xl py-4 pl-12 pr-4 text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none"
+                  className="m-input py-3.5 pl-11 pr-4 text-sm font-medium"
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Secure Password</label>
-              <div className="relative group">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors" size={18} />
-                <input 
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider block" style={{ color: 'var(--text-secondary)' }}>
+                Secure Password
+              </label>
+              <div className="relative">
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" size={17} />
+                <input
                   type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="••••••••"
                   onChange={handleInputChange}
                   required
-                  className="w-full bg-slate-900/50 border border-slate-800 rounded-xl py-4 pl-12 pr-12 text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none"
+                  className="m-input py-3.5 pl-11 pr-11 text-sm font-medium"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100 cursor-pointer"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
 
             <AnimatePresence>
               {error && (
-                <motion.div 
-                  initial={{ opacity: 0, y: -10 }}
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold text-center"
+                  className="p-3.5 rounded-xl bg-[#FF5630]/10 border border-[#FF5630]/25 text-[#FF5630] text-xs font-bold text-center"
                 >
                   {error}
                 </motion.div>
               )}
             </AnimatePresence>
 
-            <button 
+            <button
               type="submit"
               disabled={loading}
-              className="w-full py-5 bg-blue-600 text-white rounded-xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-blue-500 transition-all disabled:opacity-50 mt-4 group"
+              className="w-full py-3.5 m-btn-teal rounded-[14px] text-sm uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50 mt-2 group cursor-pointer"
             >
               {loading ? (
-                <Loader2 className="animate-spin" />
+                <Loader2 className="animate-spin" size={18} />
               ) : (
                 <>
-                  Register System Admin
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                  <span>Register System Admin</span>
+                  <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
                 </>
               )}
             </button>
           </form>
 
-          <p className="text-center mt-8 text-[10px] text-slate-600 font-black uppercase tracking-[0.3em]">
-            Precision Trading Systems — 2024
+          <p className="text-center mt-7 text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: 'var(--text-muted)' }}>
+            Research Investment Systems
           </p>
         </motion.div>
 
-        {/* Login Link */}
-        <p className="mt-8 text-center text-slate-500 text-xs font-bold">
-          Already have credentials? <Link to="/admin-login" className="text-blue-500 hover:underline">Sign In</Link>
+        <p className="mt-6 text-center text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
+          Already have credentials? <Link to="/admin-login" className="text-[#0D9488] hover:underline">Sign In</Link>
         </p>
 
-        {/* Home Link */}
-        <button 
+        <button
+          type="button"
           onClick={() => navigate('/')}
-          className="mt-4 flex items-center justify-center gap-2 w-full text-slate-600 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest"
+          className="mt-3 flex items-center justify-center gap-2 w-full hover:text-[#0D9488] transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer"
+          style={{ color: 'var(--text-muted)' }}
         >
           <ShieldCheck size={14} /> Back to Gateway
         </button>

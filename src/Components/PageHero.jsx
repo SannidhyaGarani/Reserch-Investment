@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { ChevronRight, Sparkles } from 'lucide-react';
 import Reveal from './Reveal';
 
 const PageHero = ({ title, subtitle, backgroundImage, className = '' }) => {
@@ -8,38 +8,44 @@ const PageHero = ({ title, subtitle, backgroundImage, className = '' }) => {
   const pathnames = location.pathname.split('/').filter(x => x);
 
   return (
-    <section className={`relative pt-36 pb-20 md:pt-40 md:pb-24 w-full bg-[#050814] overflow-hidden border-b border-white/[0.08] ${className}`}>
-      {/* Background Cyber Grid & Image */}
-      <div className="absolute inset-0 z-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-luminosity filter blur-[1px]"
-          style={{ 
-            backgroundImage: `url('${backgroundImage || "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop"}')`,
-          }}
-        />
-        
-        {/* Deep ambient radial glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(6,182,212,0.15)_0%,_rgba(5,8,20,0.8)_50%,_#050814_100%)]" />
-        <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
+    <section
+      className={`relative pt-32 pb-14 md:pt-40 md:pb-16 w-full overflow-hidden border-b m-section-default ${className}`}
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      {/* Multyfi Architectural Grid & Soft Multi-Point Radial Aura */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        {backgroundImage && (
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-[0.04] mix-blend-luminosity"
+            style={{ backgroundImage: `url('${backgroundImage}')` }}
+          />
+        )}
+        <div className="absolute inset-0 multyfi-hero-aura" />
+        <div className="absolute inset-0 multyfi-grid opacity-55" />
+
+        {/* Subtle Concentric Orbital Rings */}
+        <div className="hidden md:block absolute -right-20 -top-24 w-[420px] h-[420px] rounded-full border border-[#2EB2B6]/15" />
+        <div className="hidden md:block absolute right-8 top-4 w-[280px] h-[280px] rounded-full border border-[#FFB900]/20" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Breadcrumb Trail */}
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-mono text-slate-400">
-          <Link to="/" className="hover:text-cyan-400 transition-colors">HOME</Link>
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+          <Link to="/" className="hover:text-[#0D9488] transition-colors">Home</Link>
           {pathnames.map((name, index) => {
             const routeTo = `/${pathnames.slice(0, index + 1).join('/')}`;
             const isLast = index === pathnames.length - 1;
+            const formatted = name.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
             return (
               <span key={name} className="flex items-center gap-2">
-                <ChevronRight size={12} className="text-slate-600" />
+                <ChevronRight size={13} className="opacity-50" />
                 {isLast ? (
-                  <span className="text-cyan-400 font-bold uppercase">{name}</span>
+                  <span className="text-[#0D9488] font-bold">{formatted}</span>
                 ) : (
-                  <Link to={routeTo} className="hover:text-cyan-400 transition-colors uppercase">
-                    {name}
+                  <Link to={routeTo} className="hover:text-[#0D9488] transition-colors">
+                    {formatted}
                   </Link>
                 )}
               </span>
@@ -47,17 +53,27 @@ const PageHero = ({ title, subtitle, backgroundImage, className = '' }) => {
           })}
         </nav>
 
-        {/* Subtitle Badge */}
+        {/* Multyfi Lavender Pill Badge */}
         {subtitle && (
-          <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono uppercase tracking-wider font-semibold">
-            <Sparkles size={13} className="text-cyan-400 animate-pulse" />
+          <div
+            className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+            style={{
+              backgroundColor: 'var(--bg-pill-lavender)',
+              color: '#0D9488',
+              border: '1px solid rgba(46, 178, 182, 0.25)',
+            }}
+          >
+            <Sparkles size={13} className="text-[#2EB2B6]" />
             <span>{subtitle}</span>
           </div>
         )}
 
-        {/* Title */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] max-w-3xl">
-          <Reveal delay={0.1}>
+        {/* Barlow 800 Display Heading */}
+        <h1
+          className="text-3xl sm:text-4xl md:text-[3rem] font-extrabold font-barlow tracking-[-0.025em] leading-[1.12] max-w-3xl"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          <Reveal delay={0.08}>
             {title}
           </Reveal>
         </h1>

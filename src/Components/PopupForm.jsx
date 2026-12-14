@@ -18,7 +18,12 @@ const PopupForm = () => {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            const hasSeenPopup = sessionStorage.getItem('hasSeenPopup');
+            let hasSeenPopup = false;
+            try {
+                hasSeenPopup = Boolean(sessionStorage.getItem('hasSeenPopup'));
+            } catch {
+                hasSeenPopup = false;
+            }
             const isHomePage = location.pathname === '/';
             if (!hasSeenPopup && isHomePage) {
                 setIsOpen(true);
@@ -82,7 +87,11 @@ const PopupForm = () => {
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
 
-            sessionStorage.setItem('hasSeenPopup', 'true');
+            try {
+                sessionStorage.setItem('hasSeenPopup', 'true');
+            } catch {
+                // Ignore
+            }
 
             setTimeout(() => {
                 window.location.href = whatsappUrl;
@@ -113,14 +122,14 @@ const PopupForm = () => {
                         Advisory consultation dialog opened. Press Escape to close.
                     </div>
 
-                    {/* Dark Glass Backdrop */}
+                    {/* Soft Slate Backdrop */}
                     <div
                         onClick={closePopup}
-                        className="absolute inset-0 bg-[#020510]/80 backdrop-blur-md"
+                        className="absolute inset-0 bg-[#0F172B]/65 backdrop-blur-sm"
                         aria-hidden="true"
                     />
 
-                    {/* Modal Dialog */}
+                    {/* Multyfi Elevated Card Modal with 4px Top Gradient Bar */}
                     <motion.div
                         role="dialog"
                         aria-modal="true"
@@ -128,48 +137,56 @@ const PopupForm = () => {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 15 }}
                         onClick={(e) => e.stopPropagation()}
-                        className="relative z-10 w-full max-w-md rounded-[2.5rem] bg-[#090f24] border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.15)] overflow-hidden text-white"
+                        className="relative z-10 w-full max-w-md rounded-[28px] m-card m-top-accent"
                     >
-                        {/* Glow ambient */}
-                        <div className="absolute top-0 right-0 w-36 h-36 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none"></div>
-
                         {/* Close Button */}
                         <button
                             type="button"
                             onClick={closePopup}
                             aria-label="Close dialog"
-                            className="absolute top-6 right-6 p-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-slate-400 hover:text-white transition-colors z-30 cursor-pointer"
+                            className="absolute top-5 right-5 p-2 rounded-xl border transition-colors z-30 cursor-pointer hover:border-[#2EB2B6]"
+                            style={{
+                                backgroundColor: 'var(--bg-subtle)',
+                                borderColor: 'var(--border-subtle)',
+                                color: 'var(--text-secondary)',
+                            }}
                         >
-                            <X size={18} />
+                            <X size={17} />
                         </button>
 
-                        <div className="p-8 pt-10 relative z-10">
+                        <div className="p-7 pt-9 relative z-10">
                             <div className="mb-6 text-center">
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-mono uppercase tracking-wider font-bold mb-3">
-                                    <Sparkles size={12} />
+                                <div
+                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold mb-3"
+                                    style={{
+                                        backgroundColor: 'var(--bg-pill-lavender)',
+                                        color: '#0D9488',
+                                    }}
+                                >
+                                    <Sparkles size={12} className="text-[#2EB2B6]" />
                                     <span>SEBI Reg. Advisory Desk</span>
                                 </div>
-                                <h3 className="text-2xl font-black text-white tracking-tight">
+                                <h3 className="text-2xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
                                     Schedule Advisory Call
                                 </h3>
-                                <p className="text-xs text-slate-400 mt-1">
+                                <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                                     Speak directly with an accredited research strategist.
                                 </p>
                             </div>
 
                             {error && (
-                                <div role="alert" className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-mono">
+                                <div role="alert" className="mb-4 p-3 rounded-xl bg-[#FF5630]/10 border border-[#FF5630]/30 text-[#FF5630] text-xs font-medium">
                                     {error}
                                 </div>
                             )}
 
                             <form onSubmit={handleSubmit} className="space-y-4">
-                                <div className="space-y-1">
-                                    <label htmlFor="popup-name" className="text-[10px] font-mono uppercase text-slate-300 font-bold block ml-1">Full Name</label>
+                                <div className="space-y-1.5">
+                                    <label htmlFor="popup-name" className="text-xs font-semibold block ml-0.5" style={{ color: 'var(--text-secondary)' }}>
+                                        Full Name
+                                    </label>
                                     <div className="relative">
-                                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
-                                            <User size={16} />
-                                        </div>
+                                        <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
                                         <input
                                             id="popup-name"
                                             type="text"
@@ -177,18 +194,18 @@ const PopupForm = () => {
                                             value={formData.name}
                                             onChange={handleChange}
                                             required
-                                            className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                                            className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                                             placeholder="Your full name"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="space-y-1">
-                                    <label htmlFor="popup-mobile" className="text-[10px] font-mono uppercase text-slate-300 font-bold block ml-1">Mobile Phone</label>
+                                <div className="space-y-1.5">
+                                    <label htmlFor="popup-mobile" className="text-xs font-semibold block ml-0.5" style={{ color: 'var(--text-secondary)' }}>
+                                        Mobile Number
+                                    </label>
                                     <div className="relative">
-                                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
-                                            <Phone size={16} />
-                                        </div>
+                                        <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
                                         <input
                                             id="popup-mobile"
                                             type="tel"
@@ -196,18 +213,18 @@ const PopupForm = () => {
                                             value={formData.mobile}
                                             onChange={handleChange}
                                             required
-                                            className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                                            className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                                             placeholder="10-digit mobile number"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="space-y-1">
-                                    <label htmlFor="popup-email" className="text-[10px] font-mono uppercase text-slate-300 font-bold block ml-1">Email ID</label>
+                                <div className="space-y-1.5">
+                                    <label htmlFor="popup-email" className="text-xs font-semibold block ml-0.5" style={{ color: 'var(--text-secondary)' }}>
+                                        Email Address
+                                    </label>
                                     <div className="relative">
-                                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
-                                            <Mail size={16} />
-                                        </div>
+                                        <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
                                         <input
                                             id="popup-email"
                                             type="email"
@@ -215,7 +232,7 @@ const PopupForm = () => {
                                             value={formData.email}
                                             onChange={handleChange}
                                             required
-                                            className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                                            className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                                             placeholder="name@email.com"
                                         />
                                     </div>
@@ -224,22 +241,25 @@ const PopupForm = () => {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full py-4 mt-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:opacity-95 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                                    className="w-full py-3.5 mt-2 rounded-[14px] m-btn-teal text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                                 >
                                     {loading ? (
-                                        <Loader2 className="animate-spin" size={16} />
+                                        <Loader2 className="animate-spin" size={17} />
                                     ) : (
                                         <>
-                                            <Send size={14} />
-                                            <span>CONNECT WITH DESK</span>
+                                            <Send size={15} />
+                                            <span>Connect With Research Desk</span>
                                         </>
                                     )}
                                 </button>
                             </form>
-                            
-                            <div className="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-center gap-1.5 text-[10px] font-mono text-slate-400">
-                                <ShieldCheck size={12} className="text-emerald-400" />
-                                <span>Zero Spam • SEBI Investor Confidentiality</span>
+
+                            <div
+                                className="mt-5 pt-3.5 border-t flex items-center justify-center gap-1.5 text-[11px] font-medium"
+                                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                            >
+                                <ShieldCheck size={13} className="text-[#00A76F]" />
+                                <span>SEBI Registered RA · INH000009427</span>
                             </div>
                         </div>
                     </motion.div>

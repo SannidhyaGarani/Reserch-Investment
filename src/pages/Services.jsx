@@ -3,7 +3,7 @@ import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '../Firebase';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, ArrowUpRight, Zap, Target, Coins, BarChart3, ShieldCheck, Sparkles } from 'lucide-react';
+import { ChevronRight, ArrowUpRight, Target, Sparkles } from 'lucide-react';
 import PageHero from '../Components/PageHero';
 
 const DEFAULT_SERVICES = [
@@ -65,80 +65,90 @@ const Services = () => {
   }, []);
 
   return (
-    <main id="main-content" className="bg-[#050814] min-h-screen text-slate-100">
+    <main id="main-content" className="m-section-default min-h-screen">
       <PageHero
         title="Institutional Research Desks"
         subtitle="SEBI Regulated Advisory Modules"
         backgroundImage="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18">
+
         {/* Intro Banner */}
-        <div className="mb-14 p-6 sm:p-8 rounded-3xl bg-[#090f22] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mb-12 p-6 sm:p-8 rounded-[24px] m-card-ice flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block mb-1">
-              Advisory Architecture
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#0D9488] block mb-1">
+              Curated Quantitative Models
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-white">
-              Strict Risk Parameters • Defined Stop-Loss • Official SMS Broadcast
+            <h2 className="text-xl sm:text-2xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
+              Select a Desk Aligned With Your Capital &amp; Risk Horizon
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Every recommendation includes precise entry zone, stop loss, and multi-target targets to ensure risk discipline.
-            </p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold shrink-0">
-            <ShieldCheck size={16} />
-            <span>INH000009427</span>
-          </div>
+
+          <Link
+            to="/contact"
+            className="px-5 py-3 rounded-[14px] m-btn-teal text-xs inline-flex items-center gap-2 shrink-0"
+          >
+            <Sparkles size={14} />
+            <span>Need Recommendation? Ask Desk</span>
+          </Link>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <motion.div
               key={service.id || index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="rounded-[2rem] bg-[#0b1224]/90 border border-white/[0.08] hover:border-cyan-500/40 p-8 backdrop-blur-2xl transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(6,182,212,0.15)] hover:-translate-y-1.5 flex flex-col justify-between group"
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="rounded-[24px] m-card-soft m-top-accent p-7 flex flex-col justify-between group"
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                    <Target size={24} />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Target size={22} />
                   </div>
-                  <div className="p-2 rounded-full border border-white/[0.08] group-hover:border-cyan-400 text-slate-500 group-hover:text-cyan-400 transition-colors">
-                    <ArrowUpRight size={18} />
+                  <div
+                    className="p-2 rounded-full border group-hover:border-[#2EB2B6] group-hover:text-[#0D9488] transition-colors"
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                  >
+                    <ArrowUpRight size={17} />
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-3">
+                <h3
+                  className="text-xl font-extrabold font-barlow group-hover:text-[#0D9488] transition-colors mb-2.5"
+                  style={{ color: 'var(--text-primary)' }}
+                >
                   {service.title}
                 </h3>
 
-                <p className="text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                <p className="text-xs sm:text-sm leading-relaxed mb-5 line-clamp-3" style={{ color: 'var(--text-muted)' }}>
                   {service.shortDesc}
                 </p>
 
-                <div className="space-y-2 py-4 border-t border-b border-white/[0.06] text-xs font-mono text-slate-400">
+                <div
+                  className="space-y-2 py-3.5 border-t border-b text-xs"
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                >
                   <div className="flex justify-between">
-                    <span>Target Risk-Reward:</span>
-                    <span className="text-cyan-400 font-bold">{service.rr || "1:2.4 R:R"}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Target Risk-Reward:</span>
+                    <span className="text-[#0D9488] font-mono-num font-bold">{service.rr || "1:2.4 R:R"}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Time Horizon:</span>
-                    <span className="text-slate-200">{service.horizon || "Intraday"}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Time Horizon:</span>
+                    <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{service.horizon || "Intraday"}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4">
+              <div className="mt-6 pt-2">
                 <Link
                   to={`/services/${service.id}`}
-                  className="w-full py-3.5 rounded-xl bg-white/[0.04] hover:bg-gradient-to-r hover:from-blue-600 hover:to-cyan-500 text-slate-200 hover:text-white border border-white/10 hover:border-transparent font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 group/btn"
+                  className="w-full py-3 rounded-[14px] m-btn-ink hover:bg-[#2EB2B6] text-xs flex items-center justify-center gap-2 group/btn"
                 >
-                  <span>VIEW STRATEGY & PRICING</span>
+                  <span>View Strategy &amp; Pricing</span>
                   <ChevronRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
               </div>

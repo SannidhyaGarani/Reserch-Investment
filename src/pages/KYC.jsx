@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  User, Mail, Phone, MapPin, Calendar, 
-  CreditCard, FileText, Upload, CheckCircle2, 
-  Loader2, ArrowRight, ShieldCheck, Lock, AlertCircle 
+import {
+  User, Mail, Phone, MapPin, Calendar,
+  CreditCard, FileText, Upload, CheckCircle2,
+  Loader2, ArrowRight, ShieldCheck, Lock, AlertCircle
 } from 'lucide-react';
 import PageHero from '../Components/PageHero';
 import { db } from '../Firebase';
@@ -20,7 +20,7 @@ const KYC = () => {
     dob: '',
     panNumber: '',
   });
-  
+
   const [files, setFiles] = useState({
     panUpload: null,
     aadharFront: null,
@@ -29,7 +29,6 @@ const KYC = () => {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [activeField, setActiveField] = useState(null);
 
   const handleInputChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -104,166 +103,151 @@ const KYC = () => {
     }
   };
 
-  const inputClasses = (name) => `
-    w-full px-5 py-3.5 rounded-xl bg-white/[0.03] border text-white text-sm outline-none transition-all duration-300 font-medium placeholder:text-slate-600
-    ${activeField === name 
-      ? 'border-cyan-400 bg-white/[0.06] shadow-[0_0_15px_rgba(6,182,212,0.25)]' 
-      : 'border-white/[0.08] hover:border-white/20'}
-  `;
-
   return (
-    <main id="main-content" className="bg-[#050814] min-h-screen text-slate-100 pb-24">
-      <PageHero 
-        title="Client KYC & Agreement Portal" 
+    <main id="main-content" className="m-section-default min-h-screen pb-20">
+      <PageHero
+        title="Client KYC & Agreement Portal"
         subtitle="Mandatory Statutory Onboarding under SEBI Guidelines"
         backgroundImage="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop"
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 relative z-20">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 relative z-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-[#0b1224]/90 rounded-[2.5rem] border border-white/10 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl"
+          className="m-card m-top-accent rounded-[28px] p-7 sm:p-11"
         >
-          <div className="flex items-center gap-4 mb-8 border-b border-white/[0.08] pb-6">
-            <div className="w-12 h-12 bg-cyan-500/10 border border-cyan-500/20 rounded-2xl flex items-center justify-center text-cyan-400">
-              <ShieldCheck size={26} />
+          <div className="flex items-center gap-4 mb-8 border-b pb-6" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="w-12 h-12 bg-[#2EB2B6]/12 border border-[#2EB2B6]/25 rounded-2xl flex items-center justify-center text-[#0D9488]">
+              <ShieldCheck size={24} />
             </div>
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-white">Identity Verification Details</h2>
-              <p className="text-slate-400 font-mono text-xs uppercase tracking-wider mt-0.5">SEBI Mandated Due Diligence Form</p>
+              <h2 className="text-2xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                Identity Verification Details
+              </h2>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488] mt-0.5">
+                SEBI Mandated Due Diligence Form
+              </p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Full Name */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-fullName" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+                <label htmlFor="kyc-fullName" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Full Name (As Per PAN Card) *
                 </label>
                 <div className="relative">
-                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-fullName"
-                    type="text" 
+                    type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('fullName')}
-                    onBlur={() => setActiveField(null)}
                     required
                     placeholder="e.g. Vikram Sharma"
-                    className={`${inputClasses('fullName')} pl-11`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               {/* Father Name */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-fatherName" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
-                  Father's Name *
+                <label htmlFor="kyc-fatherName" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
+                  Father&apos;s Name *
                 </label>
                 <div className="relative">
-                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-fatherName"
-                    type="text" 
+                    type="text"
                     name="fatherName"
                     value={formData.fatherName}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('fatherName')}
-                    onBlur={() => setActiveField(null)}
                     required
                     placeholder="e.g. Rajesh Sharma"
-                    className={`${inputClasses('fatherName')} pl-11`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               {/* Mobile */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-mobile" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+                <label htmlFor="kyc-mobile" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Mobile Number (For Advisory SMS) *
                 </label>
                 <div className="relative">
-                  <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-mobile"
-                    type="tel" 
+                    type="tel"
                     name="mobile"
                     value={formData.mobile}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('mobile')}
-                    onBlur={() => setActiveField(null)}
                     required
                     placeholder="+91 98765 43210"
-                    className={`${inputClasses('mobile')} pl-11`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-email" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+                <label htmlFor="kyc-email" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Email Address *
                 </label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-email"
-                    type="email" 
+                    type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('email')}
-                    onBlur={() => setActiveField(null)}
                     required
                     placeholder="name@email.com"
-                    className={`${inputClasses('email')} pl-11`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               {/* DOB */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-dob" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+                <label htmlFor="kyc-dob" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Date of Birth *
                 </label>
                 <div className="relative">
-                  <Calendar size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <Calendar size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-dob"
-                    type="date" 
+                    type="date"
                     name="dob"
                     value={formData.dob}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('dob')}
-                    onBlur={() => setActiveField(null)}
                     required
-                    className={`${inputClasses('dob')} pl-11`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               {/* PAN Number */}
               <div className="space-y-1.5">
-                <label htmlFor="kyc-panNumber" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+                <label htmlFor="kyc-panNumber" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   PAN Card Number *
                 </label>
                 <div className="relative">
-                  <CreditCard size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input 
+                  <CreditCard size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
+                  <input
                     id="kyc-panNumber"
-                    type="text" 
+                    type="text"
                     name="panNumber"
                     value={formData.panNumber}
                     onChange={handleInputChange}
-                    onFocus={() => setActiveField('panNumber')}
-                    onBlur={() => setActiveField(null)}
                     required
                     placeholder="ABCDE1234F"
-                    className={`${inputClasses('panNumber')} pl-11 uppercase font-mono`}
+                    className="m-input pl-11 pr-4 py-3 text-sm font-mono-num uppercase font-bold"
                   />
                 </div>
               </div>
@@ -271,135 +255,81 @@ const KYC = () => {
 
             {/* Address */}
             <div className="space-y-1.5">
-              <label htmlFor="kyc-address" className="text-[11px] font-mono uppercase text-slate-300 font-bold block">
+              <label htmlFor="kyc-address" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                 Residential Address (As Per Aadhaar) *
               </label>
               <div className="relative">
-                <MapPin size={16} className="absolute left-4 top-4 text-slate-500" />
-                <textarea 
+                <MapPin size={16} className="absolute left-4 top-3.5 opacity-50" />
+                <textarea
                   id="kyc-address"
                   name="address"
                   rows="3"
                   value={formData.address}
                   onChange={handleInputChange}
-                  onFocus={() => setActiveField('address')}
-                  onBlur={() => setActiveField(null)}
                   required
                   placeholder="Enter your complete residential address with PIN code..."
-                  className={`${inputClasses('address')} pl-11 resize-none`}
-                ></textarea>
+                  className="m-input pl-11 pr-4 py-3 text-sm font-medium resize-none"
+                />
               </div>
             </div>
 
             {/* Document Uploads */}
-            <div className="pt-6 border-t border-white/[0.08] space-y-4">
-              <div className="flex items-center gap-3">
-                <Upload size={20} className="text-cyan-400" />
-                <h3 className="text-lg font-bold text-white">Document Verification Uploads</h3>
+            <div className="pt-6 border-t space-y-4" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="flex items-center gap-2.5">
+                <Upload size={19} className="text-[#0D9488]" />
+                <h3 className="text-lg font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
+                  Document Verification Uploads
+                </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* PAN Upload */}
-                <div className="space-y-2">
-                  <label htmlFor="pan-upload" className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
-                    PAN Card Image *
-                  </label>
-                  <label 
-                    htmlFor="pan-upload"
-                    className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-white/10 rounded-2xl cursor-pointer hover:border-cyan-400 hover:bg-white/[0.03] transition-all"
-                  >
-                    <input 
-                      type="file" 
-                      name="panUpload"
-                      onChange={handleFileChange}
-                      accept="image/*"
-                      required
-                      className="hidden" 
-                      id="pan-upload"
-                    />
-                    {files.panUpload ? (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <CheckCircle2 size={24} className="text-emerald-400" />
-                        <span className="text-[10px] font-mono text-slate-300 truncate max-w-[140px]">{files.panUpload.name}</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <Upload size={22} className="text-slate-500" />
-                        <span className="text-[10px] font-mono text-slate-400 uppercase">Upload PAN</span>
-                      </div>
-                    )}
-                  </label>
-                </div>
-
-                {/* Aadhaar Front */}
-                <div className="space-y-2">
-                  <label htmlFor="aadhar-front" className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
-                    Aadhaar Front *
-                  </label>
-                  <label 
-                    htmlFor="aadhar-front"
-                    className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-white/10 rounded-2xl cursor-pointer hover:border-cyan-400 hover:bg-white/[0.03] transition-all"
-                  >
-                    <input 
-                      type="file" 
-                      name="aadharFront"
-                      onChange={handleFileChange}
-                      accept="image/*"
-                      required
-                      className="hidden" 
-                      id="aadhar-front"
-                    />
-                    {files.aadharFront ? (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <CheckCircle2 size={24} className="text-emerald-400" />
-                        <span className="text-[10px] font-mono text-slate-300 truncate max-w-[140px]">{files.aadharFront.name}</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <Upload size={22} className="text-slate-500" />
-                        <span className="text-[10px] font-mono text-slate-400 uppercase">Aadhaar Front</span>
-                      </div>
-                    )}
-                  </label>
-                </div>
-
-                {/* Aadhaar Back */}
-                <div className="space-y-2">
-                  <label htmlFor="aadhar-back" className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
-                    Aadhaar Back *
-                  </label>
-                  <label 
-                    htmlFor="aadhar-back"
-                    className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-white/10 rounded-2xl cursor-pointer hover:border-cyan-400 hover:bg-white/[0.03] transition-all"
-                  >
-                    <input 
-                      type="file" 
-                      name="aadharBack"
-                      onChange={handleFileChange}
-                      accept="image/*"
-                      required
-                      className="hidden" 
-                      id="aadhar-back"
-                    />
-                    {files.aadharBack ? (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <CheckCircle2 size={24} className="text-emerald-400" />
-                        <span className="text-[10px] font-mono text-slate-300 truncate max-w-[140px]">{files.aadharBack.name}</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <Upload size={22} className="text-slate-500" />
-                        <span className="text-[10px] font-mono text-slate-400 uppercase">Aadhaar Back</span>
-                      </div>
-                    )}
-                  </label>
-                </div>
+                {[
+                  { id: 'pan-upload', name: 'panUpload', label: 'PAN Card Image *', placeholder: 'Upload PAN', file: files.panUpload },
+                  { id: 'aadhar-front', name: 'aadharFront', label: 'Aadhaar Front *', placeholder: 'Aadhaar Front', file: files.aadharFront },
+                  { id: 'aadhar-back', name: 'aadharBack', label: 'Aadhaar Back *', placeholder: 'Aadhaar Back', file: files.aadharBack },
+                ].map((docItem) => (
+                  <div key={docItem.id} className="space-y-2">
+                    <label htmlFor={docItem.id} className="text-xs font-bold block" style={{ color: 'var(--text-muted)' }}>
+                      {docItem.label}
+                    </label>
+                    <label
+                      htmlFor={docItem.id}
+                      className="flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-2xl cursor-pointer hover:border-[#2EB2B6] hover:bg-[#2EB2B6]/[0.04] transition-all"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      <input
+                        type="file"
+                        name={docItem.name}
+                        onChange={handleFileChange}
+                        accept="image/*"
+                        required
+                        className="hidden"
+                        id={docItem.id}
+                      />
+                      {docItem.file ? (
+                        <div className="flex flex-col items-center gap-1.5 text-center">
+                          <CheckCircle2 size={24} className="text-[#00A76F]" />
+                          <span className="text-[11px] font-mono-num truncate max-w-[140px]" style={{ color: 'var(--text-primary)' }}>
+                            {docItem.file.name}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-1.5 text-center">
+                          <Upload size={22} className="opacity-50" />
+                          <span className="text-[11px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>
+                            {docItem.placeholder}
+                          </span>
+                        </div>
+                      )}
+                    </label>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="pt-6">
+            <div className="pt-4">
               {errorMessage && (
-                <div role="alert" className="mb-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center gap-2">
+                <div role="alert" className="mb-4 p-4 rounded-xl bg-[#FF5630]/10 border border-[#FF5630]/25 text-xs text-[#FF5630] font-semibold flex items-center gap-2">
                   <AlertCircle size={16} className="shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -408,17 +338,17 @@ const KYC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-600/30 hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-4 rounded-[14px] m-btn-teal text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
                     <Loader2 className="animate-spin" size={16} />
-                    <span>UPLOADING & GENERATING STATUTORY AGREEMENT...</span>
+                    <span>Uploading &amp; Generating Statutory Agreement...</span>
                   </>
                 ) : (
                   <>
                     <FileText size={16} />
-                    <span>SUBMIT KYC & GENERATE AGREEMENT</span>
+                    <span>Submit KYC &amp; Generate Agreement</span>
                     <ArrowRight size={16} />
                   </>
                 )}
@@ -426,11 +356,11 @@ const KYC = () => {
 
               <AnimatePresence>
                 {success && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="mt-4 p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono rounded-xl flex items-center gap-2"
+                    className="mt-4 p-4 bg-[#00A76F]/10 border border-[#00A76F]/25 text-[#00A76F] text-xs font-bold rounded-xl flex items-center gap-2"
                   >
                     <CheckCircle2 size={16} />
                     <span>KYC documents submitted successfully! Your advisory desk activation is underway.</span>
@@ -440,8 +370,8 @@ const KYC = () => {
             </div>
           </form>
 
-          <p className="text-center mt-8 text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center justify-center gap-2">
-            <Lock size={12} className="text-emerald-400" />
+          <p className="text-center mt-7 text-[11px] font-semibold uppercase tracking-wider flex items-center justify-center gap-2" style={{ color: 'var(--text-muted)' }}>
+            <Lock size={12} className="text-[#00A76F]" />
             <span>256-Bit SSL Encrypted Statutory Transmission</span>
           </p>
         </motion.div>

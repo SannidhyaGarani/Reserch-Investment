@@ -1,118 +1,82 @@
 import React from "react";
-import { TrendingUp, Users, ShieldCheck, BarChart3, Zap, Clock, Target } from "lucide-react";
+import { ShieldCheck, BarChart3, Zap, Target } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Stats = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
-
   const statsData = [
     {
       icon: BarChart3,
       value: "10+ Yrs",
       label: "Market Analysis Track Record",
       subtext: "Systematic index & equity models",
-      color: "text-cyan-400",
-      border: "hover:border-cyan-500/40",
-      glow: "hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]"
+      accent: "from-[#2EB2B6] to-[#06B6D4]"
     },
     {
       icon: ShieldCheck,
       value: "100%",
       label: "SEBI Compliance Standard",
       subtext: "Registration INH000009427",
-      color: "text-emerald-400",
-      border: "hover:border-emerald-500/40",
-      glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]"
+      accent: "from-[#0B7285] to-[#14B8A6]"
     },
     {
       icon: Target,
       value: "1 : 2.5+",
       label: "Target Risk-to-Reward Ratio",
       subtext: "Pre-defined entry & stop loss",
-      color: "text-blue-400",
-      border: "hover:border-blue-500/40",
-      glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]"
+      accent: "from-[#4338CA] to-[#0F766E]"
     },
     {
       icon: Zap,
       value: "< 5 Sec",
       label: "Direct Signal Broadcast",
       subtext: "Official verified SMS dispatch",
-      color: "text-amber-400",
-      border: "hover:border-amber-500/40",
-      glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]"
+      accent: "from-[#6E74E6] to-[#1D8EF5]"
     },
   ];
 
   return (
-    <section className="py-20 bg-[#060a17] relative overflow-hidden">
+    <section className="py-12 md:py-16 m-section-paper relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
+            Platform Highlights
+          </p>
+          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+            Quantitative Benchmarks &amp; Regulatory Assurance
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {statsData.map((stat, index) => {
             const Icon = stat.icon;
-
             return (
               <motion.div
                 key={index}
-                variants={itemVariants}
-                whileHover={{ y: -4 }}
-                className={`relative p-6 sm:p-8 rounded-3xl bg-[#0b1224]/80 border border-white/[0.08] ${stat.border} ${stat.glow} transition-all duration-300 backdrop-blur-xl flex flex-col justify-between group`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                viewport={{ once: true }}
+                className="m-card-ice rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5"
               >
-                {/* Micro corner accent */}
-                <div className="absolute top-3 right-3 text-[9px] font-mono text-slate-600 font-bold">
-                  0{index + 1}
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${stat.accent} text-white flex items-center justify-center shrink-0 shadow-sm`}>
+                  <Icon size={22} />
                 </div>
 
-                <div>
-                  <div className={`w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-6 ${stat.color} group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon size={24} />
-                  </div>
-
-                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-2">
+                <div className="min-w-0">
+                  <div className="text-lg sm:text-xl font-extrabold font-barlow leading-tight" style={{ color: 'var(--text-primary)' }}>
                     {stat.value}
                   </div>
-
-                  <div className="text-sm font-bold text-slate-200 mb-1">
+                  <div className="text-xs font-bold truncate" style={{ color: 'var(--text-secondary)' }}>
                     {stat.label}
                   </div>
-
-                  <p className="text-xs text-slate-400">
+                  <div className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
                     {stat.subtext}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-slate-500 uppercase tracking-widest">
-                  <span>Verified Metric</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  </div>
                 </div>
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

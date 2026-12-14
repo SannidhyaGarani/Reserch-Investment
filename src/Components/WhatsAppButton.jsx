@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, ShieldCheck } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 
 const WhatsAppButton = () => {
   const whatsappNumber = "919098693674";
@@ -14,22 +14,19 @@ const WhatsAppButton = () => {
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.08 }}
+      whileHover={{ scale: 1.07 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-6 right-6 z-[9998] w-14 h-14 bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white rounded-2xl flex items-center justify-center shadow-[0_10px_30px_rgba(37,211,102,0.4)] border border-emerald-400/40 group cursor-pointer"
+      className="fixed bottom-6 right-6 z-[9998] w-14 h-14 bg-[#00A76F] hover:bg-[#0D9488] text-white rounded-2xl flex items-center justify-center shadow-[0_10px_28px_rgba(0,167,111,0.38)] border border-white/25 group cursor-pointer transition-colors"
       title="Direct WhatsApp Desk"
       aria-label="Direct WhatsApp Desk"
     >
-      <MessageCircle size={26} className="fill-current" />
-      
-      {/* Sleek Tooltip */}
-      <div className="absolute right-full mr-3.5 bg-[#090f24]/95 text-white px-3.5 py-2 rounded-xl border border-white/10 shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap text-xs font-mono font-bold hidden md:flex items-center gap-1.5 backdrop-blur-xl">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>WhatsApp Desk Active</span>
-      </div>
+      <MessageCircle size={25} className="fill-current" />
 
-      {/* Ambient Pulsing Ring */}
-      <div className="absolute inset-0 rounded-2xl bg-[#25D366] animate-ping opacity-25 -z-10" />
+      {/* Sleek Tooltip */}
+      <div className="absolute right-full mr-3.5 px-3.5 py-2 rounded-xl m-card shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap text-xs font-bold hidden md:flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-[#00A76F] animate-pulse" />
+        <span>WhatsApp Advisory Desk</span>
+      </div>
     </motion.a>
   );
 };

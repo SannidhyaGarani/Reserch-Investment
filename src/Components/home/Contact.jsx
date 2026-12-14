@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Mail, Phone, MapPin, Send, MessageSquare, 
-  Clock, ShieldCheck, Loader2, CheckCircle2, AlertCircle,
-  Headphones, Sparkles
+import {
+  Mail, Phone, MapPin, Send, ShieldCheck,
+  Loader2, CheckCircle2, AlertCircle, Headphones
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { db } from '../../Firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
@@ -60,48 +58,52 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#050814] relative overflow-hidden border-t border-white/[0.08]">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 cyber-grid opacity-20 pointer-events-none"></div>
-      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none"></div>
-
+    <section
+      id="contact"
+      className="py-16 md:py-20 m-section-subtle relative overflow-hidden border-t"
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Direct Desk Connect */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          {/* Left Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 <Headphones size={14} />
                 <span>Client Advisory Desk</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-                Connect With Our <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-                  Research Strategists.
-                </span>
+              <h2
+                className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-[1.2]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Connect With Our{' '}
+                <span className="text-[#2EB2B6]">Research Strategists.</span>
               </h2>
 
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 Have questions regarding advisory scope, risk allocation, or registration compliance? Reach out directly to our dedicated research analysts.
               </p>
             </div>
 
-            {/* Live Operational Status */}
-            <div className="p-4 rounded-2xl bg-[#090f22] border border-white/[0.08] flex items-center justify-between">
+            {/* Live Status Pill */}
+            <div className="p-4 rounded-2xl m-card-soft flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A76F] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#00A76F]" />
                 </span>
                 <div>
-                  <div className="text-xs font-mono font-bold text-white uppercase">Advisory Desk Active</div>
-                  <div className="text-[11px] text-slate-400">Mon - Fri: 9:00 AM – 6:00 PM IST</div>
+                  <div className="text-xs font-bold uppercase" style={{ color: 'var(--text-primary)' }}>
+                    Advisory Desk Active
+                  </div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                    Mon - Fri: 9:00 AM – 6:00 PM IST
+                  </div>
                 </div>
               </div>
-              <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-lg border border-cyan-500/20">
+              <span className="text-[11px] font-bold text-[#0D9488] bg-[#2EB2B6]/10 px-2.5 py-1 rounded-lg border border-[#2EB2B6]/25">
                 Avg Response &lt; 15m
               </span>
             </div>
@@ -110,14 +112,16 @@ const Contact = () => {
             <div className="space-y-3">
               <a
                 href="tel:+919098693674"
-                className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-cyan-500/30 flex items-center gap-4 transition-all group"
+                className="p-4 rounded-2xl m-card-soft flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                  <Phone size={20} />
+                <div className="w-11 h-11 rounded-xl bg-[#2EB2B6]/12 border border-[#2EB2B6]/25 flex items-center justify-center text-[#0D9488] shrink-0">
+                  <Phone size={19} />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Direct Hotline</div>
-                  <div className="text-base font-bold text-white font-mono group-hover:text-cyan-400 transition-colors">
+                  <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                    Direct Hotline
+                  </div>
+                  <div className="text-base font-bold font-mono-num group-hover:text-[#0D9488] transition-colors" style={{ color: 'var(--text-primary)' }}>
                     +91 90986 93674
                   </div>
                 </div>
@@ -125,61 +129,66 @@ const Contact = () => {
 
               <a
                 href="mailto:support@researchinvestment.com"
-                className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-blue-500/30 flex items-center gap-4 transition-all group"
+                className="p-4 rounded-2xl m-card-soft flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
-                  <Mail size={20} />
+                <div className="w-11 h-11 rounded-xl bg-[#0C68E9]/10 border border-[#0C68E9]/25 flex items-center justify-center text-[#0C68E9] shrink-0">
+                  <Mail size={19} />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Official Email</div>
-                  <div className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
+                  <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                    Official Email
+                  </div>
+                  <div className="text-sm sm:text-base font-bold group-hover:text-[#0D9488] transition-colors" style={{ color: 'var(--text-primary)' }}>
                     support@researchinvestment.com
                   </div>
                 </div>
               </a>
 
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
-                  <MapPin size={20} />
+              <div className="p-4 rounded-2xl m-card-soft flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#6E74E6]/10 border border-[#6E74E6]/25 flex items-center justify-center text-[#6E74E6] shrink-0">
+                  <MapPin size={19} />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Principal Office</div>
-                  <div className="text-xs text-slate-300 leading-relaxed font-medium">
+                  <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                    Principal Office
+                  </div>
+                  <div className="text-xs leading-relaxed font-medium" style={{ color: 'var(--text-secondary)' }}>
                     A-172 Kanak Avenue Colony, Lasudiya Mori, Indore, Madhya Pradesh 452010
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Right Column: Inquiry Terminal Form */}
-          <div className="lg:col-span-7 rounded-[2.5rem] bg-[#0b1226]/90 border border-white/10 p-8 sm:p-10 backdrop-blur-2xl shadow-2xl relative">
-            <div className="absolute top-0 right-0 w-44 h-44 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="mb-6 pb-6 border-b border-white/[0.08]">
-              <h3 className="text-xl font-bold text-white mb-1">Send Formal Advisory Inquiry</h3>
-              <p className="text-xs text-slate-400">Directly routed to SEBI-registered analysts with priority SLA.</p>
+          {/* Right Column: Elevated Form Card */}
+          <div className="lg:col-span-7 rounded-[28px] m-card m-top-accent p-7 sm:p-9">
+            <div className="mb-6 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+              <h3 className="text-xl font-extrabold font-barlow mb-1" style={{ color: 'var(--text-primary)' }}>
+                Send Formal Advisory Inquiry
+              </h3>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                Directly routed to SEBI-registered analysts with priority SLA.
+              </p>
             </div>
 
             {errorMessage && (
-              <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center gap-2">
+              <div className="mb-5 p-4 rounded-xl bg-[#FF5630]/10 border border-[#FF5630]/25 text-xs text-[#FF5630] font-semibold flex items-center gap-2">
                 <AlertCircle size={16} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {success && (
-              <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 flex items-center gap-2">
+              <div className="mb-5 p-4 rounded-xl bg-[#00A76F]/10 border border-[#00A76F]/25 text-xs text-[#00A76F] font-semibold flex items-center gap-2">
                 <CheckCircle2 size={16} className="shrink-0" />
                 <span>Inquiry saved! Redirecting to WhatsApp desk...</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold block">
+                  <label className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                     Full Name *
                   </label>
                   <input
@@ -189,12 +198,12 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     placeholder="e.g. Vikram Sharma"
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 focus:bg-white/[0.06] text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                    className="m-input px-4 py-3 text-sm font-medium"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold block">
+                  <label className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                     Mobile Number *
                   </label>
                   <input
@@ -204,13 +213,13 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     placeholder="+91 98765 43210"
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 focus:bg-white/[0.06] text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                    className="m-input px-4 py-3 text-sm font-medium"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold block">
+                <label className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Email Address *
                 </label>
                 <input
@@ -220,12 +229,12 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="name@domain.com"
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 focus:bg-white/[0.06] text-white text-sm outline-none transition-all placeholder:text-slate-600"
+                  className="m-input px-4 py-3 text-sm font-medium"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold block">
+                <label className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
                   Message / Trading Requirements *
                 </label>
                 <textarea
@@ -235,39 +244,41 @@ const Contact = () => {
                   required
                   rows={4}
                   placeholder="Specify your capital size, trading instruments (Options / Cash / Futures), and goals..."
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-cyan-400 focus:bg-white/[0.06] text-white text-sm outline-none transition-all placeholder:text-slate-600 resize-none"
+                  className="m-input px-4 py-3 text-sm font-medium resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-600/30 hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 rounded-[14px] m-btn-teal text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
                     <Loader2 size={16} className="animate-spin" />
-                    <span>TRANSMITTING INQUIRY...</span>
+                    <span>Transmitting Inquiry...</span>
                   </>
                 ) : (
                   <>
                     <Send size={15} />
-                    <span>DISPATCH TO RESEARCH DESK</span>
+                    <span>Dispatch to Research Desk</span>
                   </>
                 )}
               </button>
             </form>
 
-            <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div
+              className="mt-5 pt-4 border-t flex items-center justify-between text-xs font-medium"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+            >
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-emerald-400" /> 256-Bit Encrypted
+                <ShieldCheck size={14} className="text-[#00A76F]" /> 256-Bit Encrypted
               </span>
               <span>Zero Spam Guarantee</span>
             </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, TrendingDown, ShieldCheck, Activity } from 'lucide-react';
+import { TrendingUp, TrendingDown, ShieldCheck } from 'lucide-react';
 
 const MarketTicker = () => {
   const tickerItems = [
@@ -15,41 +15,58 @@ const MarketTicker = () => {
   ];
 
   return (
-    <div className="w-full bg-[#030611] border-b border-white/[0.08] text-xs font-mono py-2 overflow-hidden select-none relative z-30">
+    <div
+      className="w-full border-b text-xs font-mono-num py-1.5 overflow-hidden select-none relative z-30 transition-colors"
+      style={{
+        backgroundColor: 'var(--bg-paper)',
+        borderColor: 'var(--border-subtle)',
+        color: 'var(--text-secondary)',
+      }}
+    >
       <div className="flex items-center">
-        {/* Live Badge Fixed on Left */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border-r border-white/10 shrink-0 z-10">
+        {/* Live Telemetry Pill on Left */}
+        <div
+          className="hidden md:flex items-center gap-2 px-3.5 py-0.5 border-r shrink-0 z-10"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A76F] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A76F]" />
           </span>
-          <span className="text-[10px] font-bold tracking-wider text-emerald-400 uppercase">NSE/BSE TELEMETRY</span>
+          <span className="text-[10px] font-bold tracking-wider text-[#0D9488] uppercase">
+            NSE/BSE LIVE
+          </span>
         </div>
 
         {/* Marquee Ticker */}
         <div className="flex-1 overflow-hidden relative">
-          <div className="animate-ticker flex items-center gap-8 text-slate-300">
+          <div className="animate-ticker flex items-center gap-8">
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <div key={idx} className="flex items-center gap-2 shrink-0">
-                <span className="font-semibold text-slate-200">{item.symbol}</span>
-                <span className="text-slate-400">{item.value}</span>
+                <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                  {item.symbol}
+                </span>
+                <span style={{ color: 'var(--text-muted)' }}>{item.value}</span>
                 <span
                   className={`inline-flex items-center gap-0.5 font-bold ${
-                    item.up ? 'text-emerald-400' : 'text-rose-400'
+                    item.up ? 'text-[#00A76F]' : 'text-[#FF5630]'
                   }`}
                 >
                   {item.up ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
                   {item.pct}
                 </span>
-                <span className="text-slate-700 ml-4">•</span>
+                <span className="opacity-30 ml-3">•</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* SEBI Compliance Tag Fixed on Right */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1 bg-blue-500/10 border-l border-white/10 shrink-0 z-10 text-[10px] text-blue-400 font-sans font-semibold">
-          <ShieldCheck size={13} className="text-blue-400" />
+        {/* SEBI Registration Tag Fixed on Right */}
+        <div
+          className="hidden lg:flex items-center gap-1.5 px-3.5 py-0.5 border-l shrink-0 z-10 text-[10px] font-semibold text-[#0D9488]"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <ShieldCheck size={13} className="text-[#2EB2B6]" />
           <span>SEBI RA: INH000009427</span>
         </div>
       </div>
@@ -58,4 +75,3 @@ const MarketTicker = () => {
 };
 
 export default MarketTicker;
-
