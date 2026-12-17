@@ -24,7 +24,7 @@ const AMLPolicy = () => {
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>
-                  Research Investment adheres strictly to the Prevention of Money Laundering Act, 2002 (PMLA) and the rules and regulations issued by SEBI from time to time.
+                  Capital Nova adheres strictly to the Prevention of Money Laundering Act, 2002 (PMLA) and the rules and regulations issued by SEBI from time to time.
                 </p>
                 <p>
                   Our internal policies and procedures are designed to prevent money laundering and terrorist financing, ensuring full compliance with regulatory norms.

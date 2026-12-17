@@ -73,7 +73,7 @@ const AdminSignIn = () => {
                 <input
                   type="email"
                   name="email"
-                  placeholder="admin@researchinvestment.com"
+                  placeholder="admin@capitalnova.com"
                   onChange={handleInputChange}
                   required
                   className="m-input py-3.5 pl-11 pr-4 text-sm font-medium"
@@ -134,7 +134,7 @@ const AdminSignIn = () => {
           </form>
 
           <p className="text-center mt-7 text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: 'var(--text-muted)' }}>
-            Research Investment Systems
+            Capital Nova Systems
           </p>
         </motion.div>
 

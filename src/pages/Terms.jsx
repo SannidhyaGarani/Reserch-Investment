@@ -7,7 +7,7 @@ const TermsAndConditions = () => {
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
         title="Terms & Conditions"
-        subtitle="Operational Framework of Research Services Provided by Research Investment"
+        subtitle="Operational Framework of Research Services Provided by Capital Nova"
         backgroundImage="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2070&auto=format&fit=crop"
       />
 
@@ -25,8 +25,8 @@ const TermsAndConditions = () => {
               </h2>
             </div>
             <div className="space-y-4 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              <p>No penalties or directions have been issued by SEBI under the SEBI Act against the Research Analyst relating to research services provided by Research Investment.</p>
-              <p>There are no pending material litigations, legal proceedings, or disciplinary investigations initiated by any regulatory authority against Research Investment or its employees.</p>
+              <p>No penalties or directions have been issued by SEBI under the SEBI Act against the Research Analyst relating to research services provided by Capital Nova.</p>
+              <p>There are no pending material litigations, legal proceedings, or disciplinary investigations initiated by any regulatory authority against Capital Nova or its employees.</p>
             </div>
           </div>
 
@@ -40,7 +40,7 @@ const TermsAndConditions = () => {
                 </h2>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Currently, Research Investment has{' '}
+                Currently, Capital Nova has{' '}
                 <span className="text-[#0D9488] font-extrabold text-lg block mt-2">Zero Associates.</span>
               </p>
             </div>
@@ -58,12 +58,12 @@ const TermsAndConditions = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5">
               {[
-                "Research Investment may have financial interest or beneficial ownership in recommended securities (disclosed at time of advice).",
+                "Capital Nova may have financial interest or beneficial ownership in recommended securities (disclosed at time of advice).",
                 "No actual or potential conflicts of interest with issuers of products/securities.",
                 "No compensation received from subject companies in the past 12 months.",
                 "No investment banking, merchant banking, or brokerage services provided to subject companies in the past year.",
-                "Research Investment analysts have not served as an officer, director, or employee of the subject company.",
-                "Research Investment has not been engaged in market making activity for the subject company."
+                "Capital Nova analysts have not served as an officer, director, or employee of the subject company.",
+                "Capital Nova has not been engaged in market making activity for the subject company."
               ].map((text, i) => (
                 <div key={i} className="flex gap-3.5 items-start border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
                   <div className="w-2 h-2 rounded-full bg-[#2EB2B6] mt-1.5 shrink-0" />
@@ -86,7 +86,7 @@ const TermsAndConditions = () => {
               <div className="p-6 bg-[#FF5630]/[0.08] border border-[#FF5630]/25 rounded-[22px]">
                 <h4 className="text-base font-extrabold font-barlow text-[#FF5630] mb-2">No Demat / Trade Execution</h4>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  Research Investment never executes trades on your behalf. Never share bank or broker credentials or OTPs with any individual.
+                  Capital Nova never executes trades on your behalf. Never share bank or broker credentials or OTPs with any individual.
                 </p>
               </div>
 

@@ -24,7 +24,7 @@ const PrivacyPolicy = () => {
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>
-                  At Research Investment, your personal information, mobile numbers, and transaction records are held in strict confidence. We never sell, lease, or monetize your contact details with external marketers, brokerages, or call centers.
+                  At Capital Nova, your personal information, mobile numbers, and transaction records are held in strict confidence. We never sell, lease, or monetize your contact details with external marketers, brokerages, or call centers.
                 </p>
                 <p>
                   Information collected during subscription is solely utilized for regulatory KYC verification, delivery of research reports via official SMS, and compliance auditing.

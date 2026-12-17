@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 
 const WhatsAppButton = () => {
   const whatsappNumber = "919098693674";
-  const message = "Hello Research Investment Desk! I want to inquire about advisory services.";
+  const message = "Hello Capital Nova Desk! I want to inquire about advisory services.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (

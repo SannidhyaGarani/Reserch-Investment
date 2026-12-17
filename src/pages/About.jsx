@@ -23,7 +23,7 @@ const About = () => {
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="About Research Investment"
+        title="About Capital Nova"
         subtitle="SEBI Registered Financial Intelligence"
         backgroundImage="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=2000"
       />
@@ -44,7 +44,7 @@ const About = () => {
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Founded with an uncompromising mission to professionalize Indian retail trading, Research Investment provides equity cash, index derivatives, and stock option research services. Our methodology is rooted in quantitative order flow, mathematical risk parameters, and disciplined execution.
+              Founded with an uncompromising mission to professionalize Indian retail trading, Capital Nova provides equity cash, index derivatives, and stock option research services. Our methodology is rooted in quantitative order flow, mathematical risk parameters, and disciplined execution.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2">
@@ -81,7 +81,7 @@ const About = () => {
                   Lead Research Analyst
                 </span>
                 <h4 className="text-lg font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                  Research Investment
+                  Capital Nova
                 </h4>
                 <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   BASL Enrolment Member #1155
@@ -98,7 +98,7 @@ const About = () => {
               Core Principles
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-              The Research Investment Trading Philosophy
+              The Capital Nova Trading Philosophy
             </h3>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               Our operational compass that dictates every single market recommendation.

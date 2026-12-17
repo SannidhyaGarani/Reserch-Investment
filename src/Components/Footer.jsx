@@ -68,7 +68,7 @@ const Footer = () => {
 
               <div>
                 <span className="text-xl font-extrabold font-barlow tracking-tight text-white">
-                  RESEARCH <span className="text-[#2EB2B6]">INVESTMENT</span>
+                  CAPITAL <span className="text-[#2EB2B6]">NOVA</span>
                 </span>
                 <p className="text-[10px] font-mono-num text-[#2EB2B6] uppercase tracking-widest">
                   SEBI Reg. Research Analyst • INH000009427
@@ -103,7 +103,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={14} className="text-[#2EB2B6]" />
-                <span>support@researchinvestment.com</span>
+                <span>support@capitalnova.com</span>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin size={14} className="text-[#2EB2B6] shrink-0 mt-0.5" />
@@ -191,14 +191,14 @@ const Footer = () => {
           </div>
 
           <p className="text-[12px] text-[#62748E] leading-relaxed">
-            Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. The securities quoted are for illustration only and are not recommendatory. Research Investment does not manage client funds or offer guaranteed return schemes.
+            Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. The securities quoted are for illustration only and are not recommendatory. Capital Nova does not manage client funds or offer guaranteed return schemes.
           </p>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#62748E]">
           <div>
-            © {currentYear} Research Investment. All Rights Reserved.
+            © {currentYear} Capital Nova. All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-4">

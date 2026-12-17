@@ -113,10 +113,10 @@ const Navbar = () => {
                     className="text-base sm:text-lg font-extrabold tracking-tight transition-colors"
                     style={{ color: 'var(--text-primary)' }}
                   >
-                    RESEARCH
+                    CAPITAL
                   </span>
                   <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#2EB2B6]">
-                    INVESTMENT
+                    NOVA
                   </span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 text-[9.5px] font-mono-num tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>

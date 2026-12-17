@@ -77,7 +77,7 @@ const StockPreloader = () => {
                 </defs>
               </svg>
 
-              {/* Center Emblem */}
+              {/* Center Emblem */} 
               <div className="absolute w-11 h-11 rounded-2xl bg-[#0F172B] flex items-center justify-center shadow-md">
                 <div className="flex items-end gap-1 h-4">
                   <span className="w-1 h-2.5 bg-[#2EB2B6] rounded-sm" />
@@ -89,7 +89,7 @@ const StockPreloader = () => {
 
             {/* Brand Title */}
             <h1 className="text-xl font-extrabold font-barlow tracking-tight mb-1" style={{ color: 'var(--text-primary)' }}>
-              RESEARCH <span className="text-[#2EB2B6]">INVESTMENT</span>
+              CAPITAL <span className="text-[#2EB2B6]">NOVA</span>
             </h1>
 
             <p className="text-[11px] font-semibold tracking-wide uppercase text-[#0D9488] mb-5">

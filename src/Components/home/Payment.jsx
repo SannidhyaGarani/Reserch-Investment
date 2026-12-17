@@ -10,11 +10,11 @@ const PaymentSection = () => {
   const [copied, setCopied] = useState(null);
 
   const bankDetails = {
-    accountName: "RESEARCH INVESTMENT",
+    accountName: "CAPITAL NOVA",
     accountNumber: "50200116853029",
     ifsc: "HDFC0006155",
     bankName: "HDFC Bank, Nipaniya Branch",
-    upiId: "researchinvestment.ra@validhdfc",
+    upiId: "capitalnova.ra@validhdfc",
   };
 
   const handleCopy = async (text, field) => {
@@ -93,7 +93,7 @@ const PaymentSection = () => {
                 <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-[#2EB2B6] via-[#6E74E6] to-[#2EB2B6] opacity-75 animate-laser pointer-events-none" />
                 <img
                   src="/img/upi-qr.png"
-                  alt="Research Investment Official UPI QR Code"
+                  alt="Capital Nova Official UPI QR Code"
                   className="w-full h-full object-contain"
                   onError={(e) => {
                     e.target.style.display = 'none';
@@ -219,7 +219,7 @@ const PaymentSection = () => {
 
             <div className="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <a
-                href="https://wa.me/919098693674?text=Hi%20Research%20Investment,%20I%20have%20completed%20the%20payment%20transfer."
+                href="https://wa.me/919098693674?text=Hi%20Capital%20Nova,%20I%20have%20completed%20the%20payment%20transfer."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-[14px] bg-[#00A76F] hover:bg-[#0D9488] text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_8px_18px_rgba(0,167,111,0.28)]"

@@ -38,7 +38,7 @@ const Contact = () => {
         timestamp: serverTimestamp(),
       });
 
-      const whatsappMessage = `Hello Research Investment Desk, I have an inquiry:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
+      const whatsappMessage = `Hello Capital Nova Desk, I have an inquiry:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
       const encodedMessage = encodeURIComponent(whatsappMessage);
       const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
 
@@ -128,7 +128,7 @@ const Contact = () => {
               </a>
 
               <a
-                href="mailto:support@researchinvestment.com"
+                href="mailto:support@capitalnova.com"
                 className="p-4 rounded-2xl m-card-soft flex items-center gap-4 group"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#0C68E9]/10 border border-[#0C68E9]/25 flex items-center justify-center text-[#0C68E9] shrink-0">
@@ -139,7 +139,7 @@ const Contact = () => {
                     Official Email
                   </div>
                   <div className="text-sm sm:text-base font-bold group-hover:text-[#0D9488] transition-colors" style={{ color: 'var(--text-primary)' }}>
-                    support@researchinvestment.com
+                    support@capitalnova.com
                   </div>
                 </div>
               </a>

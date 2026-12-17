@@ -27,7 +27,7 @@ const RefundPolicy = () => {
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>
-                  Research Investment is committed to providing objective, data-backed research. However, clients must recognize that{' '}
+                  Capital Nova is committed to providing objective, data-backed research. However, clients must recognize that{' '}
                   <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
                     we do not offer assured returns or a 100% win-rate guarantee on any research calls.
                   </span>
@@ -63,7 +63,7 @@ const RefundPolicy = () => {
                 Regulatory Suspension Protections
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>Research Investment maintains active SEBI registration (INH000009427).</p>
+                <p>Capital Nova maintains active SEBI registration (INH000009427).</p>
                 <p className="text-[#00A76F] font-bold">
                   In case of suspension or cancellation of SEBI registration for over 60 days, subscription fees shall be refunded to clients on a strict pro-rata basis for the unexpired period.
                 </p>

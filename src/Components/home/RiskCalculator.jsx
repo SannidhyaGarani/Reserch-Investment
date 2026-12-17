@@ -131,7 +131,7 @@ const RiskCalculator = () => {
               <div className="p-4 rounded-2xl bg-[#10181F]/70 border border-[#94AFB4]/15 flex items-start gap-3 text-xs text-[#94AFB4]">
                 <ShieldCheck size={18} className="text-[#2EB2B6] shrink-0 mt-0.5" />
                 <span>
-                  Research Investment strictly enforces a maximum risk boundary of 2-3% per trade to guarantee capital resilience during drawdown periods.
+                  Capital Nova strictly enforces a maximum risk boundary of 2-3% per trade to guarantee capital resilience during drawdown periods.
                 </span>
               </div>
             </div>

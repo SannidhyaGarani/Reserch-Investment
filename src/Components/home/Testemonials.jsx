@@ -9,7 +9,7 @@ const Testimonials = () => {
       role: "Portfolio Investor",
       badge: "Verified Client",
       img: "https://i.pravatar.cc/150?u=arjun",
-      text: "The Index Option calls are incredibly precise. I've been following Research Investment's research for 2 years, and the risk management is top-notch.",
+      text: "The Index Option calls are incredibly precise. I've been following Capital Nova's research for 2 years, and the risk management is top-notch.",
       rating: 5
     },
     {
@@ -17,7 +17,7 @@ const Testimonials = () => {
       role: "Day Trader",
       badge: "Index & Swing Desk",
       img: "https://i.pravatar.cc/150?u=sneha",
-      text: "Research Investment changed how I look at market trends. Their institutional-grade analysis is far superior to regular telegram tips.",
+      text: "Capital Nova changed how I look at market trends. Their institutional-grade analysis is far superior to regular telegram tips.",
       rating: 5
     },
     {

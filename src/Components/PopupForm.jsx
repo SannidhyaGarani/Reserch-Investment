@@ -83,7 +83,7 @@ const PopupForm = () => {
                 source: window.location.pathname
             });
 
-            const message = `Hello Research Investment Desk! I want to request advisory consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
+            const message = `Hello Capital Nova Desk! I want to request advisory consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
 

@@ -7,7 +7,7 @@ const Alerts = () => {
     {
       icon: <MessageSquare className="text-[#0D9488]" />,
       title: "Official SMS Communication Only",
-      description: "Our service delivery is strictly via official SMS only. Research Investment does not use WhatsApp, Telegram, or any other social media platforms for research tips."
+      description: "Our service delivery is strictly via official SMS only. Capital Nova does not use WhatsApp, Telegram, or any other social media platforms for research tips."
     },
     {
       icon: <ShieldAlert className="text-[#B76E00]" />,
@@ -55,11 +55,11 @@ const Alerts = () => {
               <p>
                 Please be informed that these malicious entities are{' '}
                 <span className="underline decoration-[#FF5630] font-bold" style={{ color: 'var(--text-primary)' }}>
-                  in no way connected to Research Investment
+                  in no way connected to Capital Nova
                 </span>. We do not operate tip channels or promise assured returns.
               </p>
               <div className="border-l-4 border-[#2EB2B6] pl-4 py-3 text-xs sm:text-sm font-medium rounded-r-xl" style={{ backgroundColor: 'var(--bg-paper)', color: 'var(--text-primary)' }}>
-                &ldquo;Research Investment disclaims all liability for transactions carried out on unauthorized personal UPI accounts, crypto addresses, or third-party apps.&rdquo;
+                &ldquo;Capital Nova disclaims all liability for transactions carried out on unauthorized personal UPI accounts, crypto addresses, or third-party apps.&rdquo;
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ const Alerts = () => {
                 Report Suspicious Activity
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                If someone contacts you on Telegram or WhatsApp claiming to be Research Investment and asks for money in personal accounts or offers profit sharing, report it immediately:
+                If someone contacts you on Telegram or WhatsApp claiming to be Capital Nova and asks for money in personal accounts or offers profit sharing, report it immediately:
               </p>
             </div>
 
@@ -110,7 +110,7 @@ const Alerts = () => {
               <div className="p-4 rounded-2xl m-card-ice flex flex-col items-center gap-1">
                 <Mail size={18} className="text-[#0D9488]" />
                 <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Official Support</p>
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>support@researchinvestment.com</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>support@capitalnova.com</p>
               </div>
             </div>
 

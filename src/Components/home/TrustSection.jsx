@@ -40,7 +40,7 @@ const TrustSection = () => {
               </span>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold font-barlow tracking-tight mb-2" style={{ color: 'var(--text-primary)' }}>
-                RESEARCH INVESTMENT
+                CAPITAL NOVA
               </h3>
 
               <p className="text-xs sm:text-sm max-w-md mb-7" style={{ color: 'var(--text-muted)' }}>

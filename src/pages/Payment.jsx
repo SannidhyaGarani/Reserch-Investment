@@ -31,7 +31,7 @@ const Payment = () => {
 
           <div className="flex flex-wrap justify-center gap-4 pt-3">
             <a
-              href="https://wa.me/919098693674?text=Hi%20Research%20Investment,%20I%20need%20help%20with%20payment%20activation."
+              href="https://wa.me/919098693674?text=Hi%20Capital%20Nova,%20I%20need%20help%20with%20payment%20activation."
               target="_blank"
               rel="noopener noreferrer"
               className="px-7 py-3.5 bg-[#00A76F] hover:bg-[#0D9488] text-white text-xs font-bold rounded-[14px] transition-all shadow-[0_8px_18px_rgba(0,167,111,0.28)] flex items-center gap-2"
@@ -41,7 +41,7 @@ const Payment = () => {
             </a>
 
             <a
-              href="mailto:support@researchinvestment.com"
+              href="mailto:support@capitalnova.com"
               className="px-7 py-3.5 rounded-[14px] m-btn-ink text-xs flex items-center gap-2"
             >
               <Mail size={16} />
@@ -51,7 +51,7 @@ const Payment = () => {
 
           <div className="pt-5 flex items-center justify-center gap-2 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             <Lock size={13} className="text-[#00A76F]" />
-            <span>Strict SEBI compliance: All payments credited exclusively to RESEARCH INVESTMENT corporate account.</span>
+            <span>Strict SEBI compliance: All payments credited exclusively to CAPITAL NOVA corporate account.</span>
           </div>
         </div>
       </section>

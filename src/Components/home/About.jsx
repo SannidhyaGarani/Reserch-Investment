@@ -37,7 +37,7 @@ const About = () => {
         <div className="max-w-3xl mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             <Cpu size={14} />
-            <span>The Research Investment Methodology</span>
+            <span>The Capital Nova Methodology</span>
           </div>
 
           <h2
@@ -49,7 +49,7 @@ const About = () => {
           </h2>
 
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Research Investment was founded on one uncompromised premise: retail investors fail because they treat trading like a casino. We transform trading into a disciplined, data-backed business operation.
+            Capital Nova was founded on one uncompromised premise: retail investors fail because they treat trading like a casino. We transform trading into a disciplined, data-backed business operation.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ const About = () => {
                     Common Retail Habit
                   </th>
                   <th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-[#0D9488] bg-[#2EB2B6]/[0.10] rounded-tr-xl">
-                    Research Investment Framework
+                    Capital Nova Framework
                   </th>
                 </tr>
               </thead>
@@ -130,7 +130,7 @@ const About = () => {
                     SEBI Registration INH000009427
                   </span>
                   <h4 className="text-xl sm:text-2xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                    Research Investment
+                    Capital Nova
                   </h4>
                   <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                     Head Research Analyst &amp; Strategist

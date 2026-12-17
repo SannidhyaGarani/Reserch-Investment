@@ -21,7 +21,7 @@ const Disclaimer = () => {
               <ShieldCheck size={30} className="text-[#2EB2B6] mb-5" />
               <h3 className="text-xs uppercase tracking-widest text-[#0D9488] mb-1.5 font-bold">SEBI Registration</h3>
               <h4 className="text-2xl font-extrabold font-barlow mb-4" style={{ color: 'var(--text-primary)' }}>
-                Research Investment
+                Capital Nova
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>
@@ -82,7 +82,7 @@ const Disclaimer = () => {
                 <p>Trading in derivatives (Options &amp; Futures) and equity cash involves substantial market risk, including the possibility of capital depletion.</p>
                 <p>Clients are advised to execute positions strictly within their allocated risk capital and never over-leverage accounts.</p>
                 <p className="text-[#FF5630] font-bold">
-                  Research Investment bears zero liability for individual execution delays, slippages, or broker outages.
+                  Capital Nova bears zero liability for individual execution delays, slippages, or broker outages.
                 </p>
               </div>
             </div>
