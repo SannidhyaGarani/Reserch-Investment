@@ -30,7 +30,7 @@ const ServiceDetail = () => {
               "Complete compliance with SEBI Research Analyst guidelines"
             ],
             pricing: [
-              { plan: "Monthly Advisory", price: "₹9,999", duration: "30 Days", desc: "Best for active traders looking for monthly flexibility." },
+              { plan: "Monthly Research", price: "₹9,999", duration: "30 Days", desc: "Best for active traders looking for monthly flexibility." },
               { plan: "Quarterly Alpha", price: "₹24,999", duration: "90 Days", desc: "Recommended for consistent capital compounding.", popular: true },
               { plan: "Annual Institutional", price: "₹74,999", duration: "365 Days", desc: "Maximum savings with priority senior analyst support." }
             ]
@@ -61,7 +61,7 @@ const ServiceDetail = () => {
     return (
       <div className="min-h-screen m-section-default flex flex-col items-center justify-center px-4 text-center">
         <h2 className="text-2xl font-extrabold font-barlow mb-4" style={{ color: 'var(--text-primary)' }}>
-          Advisory Desk Not Found
+          Research Desk Not Found
         </h2>
         <Link to="/services" className="px-6 py-3 rounded-[14px] m-btn-teal text-xs">
           Return to Research Catalog
@@ -149,7 +149,7 @@ const ServiceDetail = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-2xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                  Advisory Subscriptions
+                  Research Subscriptions
                 </h3>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                   Select your duration. Payments are 100% SEBI-compliant.

@@ -12,7 +12,7 @@ const Alerts = () => {
     {
       icon: <ShieldAlert className="text-[#B76E00]" />,
       title: "Verify SEBI Credentials",
-      description: "Always verify our SEBI Registration details (INH000009427) directly on the SEBI official website before entering into any advisory transaction."
+      description: "Always verify our SEBI Registration details (INH000009427) directly on the SEBI official website before subscribing to any research service."
     },
     {
       icon: <AlertCircle className="text-[#FF5630]" />,

@@ -388,7 +388,7 @@ const HeroSection = () => {
                     to="/services"
                     className="w-full min-h-[48px] rounded-[14px] m-btn-teal text-sm flex items-center justify-center gap-2 group cursor-pointer"
                   >
-                    <span>Explore Advisory Desks</span>
+                    <span>Explore Research Desks</span>
                     <ChevronRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
                   </Link>
 

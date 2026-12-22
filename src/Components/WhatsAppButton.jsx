@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 
 const WhatsAppButton = () => {
   const whatsappNumber = "919098693674";
-  const message = "Hello Capital Nova Desk! I want to inquire about advisory services.";
+  const message = "Hello Capital Nova Desk! I want to inquire about research services.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -25,7 +25,7 @@ const WhatsAppButton = () => {
       {/* Sleek Tooltip */}
       <div className="absolute right-full mr-3.5 px-3.5 py-2 rounded-xl m-card shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap text-xs font-bold hidden md:flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#00A76F] animate-pulse" />
-        <span>WhatsApp Advisory Desk</span>
+        <span>WhatsApp Research Desk</span>
       </div>
     </motion.a>
   );

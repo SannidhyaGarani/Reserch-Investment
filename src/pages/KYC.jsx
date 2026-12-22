@@ -176,7 +176,7 @@ const KYC = () => {
               {/* Mobile */}
               <div className="space-y-1.5">
                 <label htmlFor="kyc-mobile" className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
-                  Mobile Number (For Advisory SMS) *
+                  Mobile Number (For Research SMS) *
                 </label>
                 <div className="relative">
                   <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50" />
@@ -363,7 +363,7 @@ const KYC = () => {
                     className="mt-4 p-4 bg-[#00A76F]/10 border border-[#00A76F]/25 text-[#00A76F] text-xs font-bold rounded-xl flex items-center gap-2"
                   >
                     <CheckCircle2 size={16} />
-                    <span>KYC documents submitted successfully! Your advisory desk activation is underway.</span>
+                    <span>KYC documents submitted successfully! Your research desk activation is underway.</span>
                   </motion.div>
                 )}
               </AnimatePresence>

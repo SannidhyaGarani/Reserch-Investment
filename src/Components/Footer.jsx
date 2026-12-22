@@ -77,7 +77,7 @@ const Footer = () => {
             </Link>
 
             <p className="text-[13.5px] text-[#62748E] leading-[1.75] max-w-sm">
-              Empowering Indian retail market participants with institutional-grade quantitative research, disciplined risk management parameters, and transparent advisory execution.
+              Empowering Indian retail market participants with institutional-grade quantitative research, disciplined risk management parameters, and transparent research execution.
             </p>
 
             {/* Multyfi-Style Verification Glass Pill */}
@@ -131,10 +131,10 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Platform / Advisory Desks Links */}
+          {/* Platform / Research Desks Links */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-xs font-bold text-white uppercase tracking-widest border-b border-white/[0.08] pb-2.5">
-              Advisory Desks
+              Research Desks
             </h4>
             <ul className="space-y-2.5 text-[13px]">
               {footerLinks.navigation.map((l, i) => (

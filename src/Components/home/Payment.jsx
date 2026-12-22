@@ -212,7 +212,7 @@ const PaymentSection = () => {
                   <span>Mandatory Statutory Compliance:</span>
                 </div>
                 <p style={{ color: 'var(--text-secondary)' }}>
-                  After completing the transfer, please share the transaction reference / UTR via WhatsApp or Email along with your PAN card details to instantly trigger KYC verification and advisory desk activation.
+                  After completing the transfer, please share the transaction reference / UTR via WhatsApp or Email along with your PAN card details to instantly trigger KYC verification and research desk activation.
                 </p>
               </div>
             </div>

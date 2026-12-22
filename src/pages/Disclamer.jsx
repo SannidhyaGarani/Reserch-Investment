@@ -80,7 +80,7 @@ const Disclaimer = () => {
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>Trading in derivatives (Options &amp; Futures) and equity cash involves substantial market risk, including the possibility of capital depletion.</p>
-                <p>Clients are advised to execute positions strictly within their allocated risk capital and never over-leverage accounts.</p>
+                <p>Clients are encouraged to execute positions strictly within their allocated risk capital and never over-leverage accounts.</p>
                 <p className="text-[#FF5630] font-bold">
                   Capital Nova bears zero liability for individual execution delays, slippages, or broker outages.
                 </p>

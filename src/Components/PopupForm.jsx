@@ -83,7 +83,7 @@ const PopupForm = () => {
                 source: window.location.pathname
             });
 
-            const message = `Hello Capital Nova Desk! I want to request advisory consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
+            const message = `Hello Capital Nova Desk! I want to request a research analyst consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
 
@@ -116,10 +116,10 @@ const PopupForm = () => {
                     transition={{ duration: 0.2 }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
                     role="region"
-                    aria-label="Advisory Consultation Modal"
+                    aria-label="Research Analyst Desk Modal"
                 >
                     <div className="sr-only" role="status" aria-live="polite">
-                        Advisory consultation dialog opened. Press Escape to close.
+                        Research desk inquiry dialog opened. Press Escape to close.
                     </div>
 
                     {/* Soft Slate Backdrop */}
@@ -164,10 +164,10 @@ const PopupForm = () => {
                                     }}
                                 >
                                     <Sparkles size={12} className="text-[#2EB2B6]" />
-                                    <span>SEBI Reg. Advisory Desk</span>
+                                    <span>SEBI Reg. Research Analyst Desk</span>
                                 </div>
                                 <h3 className="text-2xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
-                                    Schedule Advisory Call
+                                    Connect With Research Desk
                                 </h3>
                                 <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                                     Speak directly with an accredited research strategist.

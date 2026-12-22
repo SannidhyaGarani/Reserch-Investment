@@ -424,7 +424,7 @@ const Navbar = () => {
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl m-btn-teal text-sm"
                   >
                     <CreditCard size={16} />
-                    <span>Instant Advisory Activation</span>
+                    <span>Instant Research Activation</span>
                   </Link>
                 </div>
               </div>

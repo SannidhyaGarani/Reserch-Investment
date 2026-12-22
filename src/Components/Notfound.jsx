@@ -24,7 +24,7 @@ const NotFound = () => {
         </h1>
 
         <p className="text-sm sm:text-base leading-relaxed mb-8" style={{ color: 'var(--text-muted)' }}>
-          The page you are looking for has been moved or delisted. Return to our primary dashboard or speak with our advisory desk.
+          The page you are looking for has been moved or delisted. Return to our primary dashboard or speak with our research desk.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

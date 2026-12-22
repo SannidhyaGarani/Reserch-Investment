@@ -23,7 +23,7 @@ const Testimonials = () => {
     {
       name: "Rahul Verma",
       role: "Equity Trader",
-      badge: "Cash Advisory",
+      badge: "Cash Research",
       img: "https://i.pravatar.cc/150?u=rahul",
       text: "Highly transparent service. Unlike others, they are honest about stop-losses, and their risk-reward management is genuinely institutional-grade.",
       rating: 5

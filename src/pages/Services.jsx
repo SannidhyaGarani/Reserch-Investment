@@ -68,7 +68,7 @@ const Services = () => {
     <main id="main-content" className="m-section-default min-h-screen">
       <PageHero
         title="Institutional Research Desks"
-        subtitle="SEBI Regulated Advisory Modules"
+        subtitle="SEBI Regulated Research Analyst Modules"
         backgroundImage="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop"
       />
 

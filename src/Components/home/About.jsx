@@ -145,7 +145,7 @@ const About = () => {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
                 <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-xs font-bold text-[#0D9488]">Zero Profit Share</div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Pure Fee Advisory</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Fixed Fee Research</div>
                 </div>
                 <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-xs font-bold text-[#00A76F]">No Demat Access</div>

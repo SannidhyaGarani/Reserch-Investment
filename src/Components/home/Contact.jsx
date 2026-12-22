@@ -71,7 +71,7 @@ const Contact = () => {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 <Headphones size={14} />
-                <span>Client Advisory Desk</span>
+                <span>Client Research Desk</span>
               </div>
 
               <h2
@@ -83,7 +83,7 @@ const Contact = () => {
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Have questions regarding advisory scope, risk allocation, or registration compliance? Reach out directly to our dedicated research analysts.
+                Have questions regarding research scope, risk parameters, or registration compliance? Reach out directly to our dedicated research analysts.
               </p>
             </div>
 
@@ -96,7 +96,7 @@ const Contact = () => {
                 </span>
                 <div>
                   <div className="text-xs font-bold uppercase" style={{ color: 'var(--text-primary)' }}>
-                    Advisory Desk Active
+                    Research Desk Active
                   </div>
                   <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                     Mon - Fri: 9:00 AM – 6:00 PM IST
@@ -164,7 +164,7 @@ const Contact = () => {
           <div className="lg:col-span-7 rounded-[28px] m-card m-top-accent p-7 sm:p-9">
             <div className="mb-6 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <h3 className="text-xl font-extrabold font-barlow mb-1" style={{ color: 'var(--text-primary)' }}>
-                Send Formal Advisory Inquiry
+                Send Formal Research Inquiry
               </h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Directly routed to SEBI-registered analysts with priority SLA.

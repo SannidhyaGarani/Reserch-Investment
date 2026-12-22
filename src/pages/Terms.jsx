@@ -58,7 +58,7 @@ const TermsAndConditions = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5">
               {[
-                "Capital Nova may have financial interest or beneficial ownership in recommended securities (disclosed at time of advice).",
+                "Capital Nova may have financial interest or beneficial ownership in recommended securities (disclosed at time of research report).",
                 "No actual or potential conflicts of interest with issuers of products/securities.",
                 "No compensation received from subject companies in the past 12 months.",
                 "No investment banking, merchant banking, or brokerage services provided to subject companies in the past year.",

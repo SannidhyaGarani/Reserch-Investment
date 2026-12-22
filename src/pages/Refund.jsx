@@ -46,7 +46,7 @@ const RefundPolicy = () => {
                   General Subscription Conditions
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
-                  Before subscribing to any research service, clients must ensure that the advisory frequency, risk profile, and recommended capital parameters match their investment profile.
+                  Before subscribing to any research service, clients must ensure that the research alert frequency, risk profile, and recommended capital parameters match their investment profile.
                 </p>
               </div>
               <div className="p-4 m-card-ice rounded-xl text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
@@ -104,7 +104,7 @@ const RefundPolicy = () => {
 
                 <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {[
-                    "Confirm advisory duration and instrument segment.",
+                    "Confirm research subscription duration and instrument segment.",
                     "Review SEBI Investor Charter and Complaints redressal.",
                     "Acknowledge that market investments carry risk.",
                     "Complete mandatory KYC & Risk Profiling."

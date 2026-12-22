@@ -122,7 +122,7 @@ const ServicesSection = () => {
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
               <Layers size={14} />
-              <span>Research Desks &amp; Advisory Modules</span>
+              <span>Research Desks &amp; Analyst Modules</span>
             </div>
 
             <h2

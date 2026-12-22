@@ -74,7 +74,7 @@ const Contact = () => {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 <Headphones size={14} />
-                <span>Advisory Support</span>
+                <span>Research Support</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold font-barlow tracking-tight leading-tight" style={{ color: 'var(--text-primary)' }}>
@@ -83,7 +83,7 @@ const Contact = () => {
               </h2>
 
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Whether you need assistance choosing between derivative and cash equity advisory or require compliance documentation, our team is at your disposal.
+                Whether you need assistance choosing between derivative and cash equity research or require compliance documentation, our team is at your disposal.
               </p>
             </div>
 
@@ -218,7 +218,7 @@ const Contact = () => {
                 ) : (
                   <>
                     <Send size={15} />
-                    <span>Send Advisory Inquiry</span>
+                    <span>Send Research Inquiry</span>
                   </>
                 )}
               </button>
