@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin-login
 
-Sitemap: https://ambivineyards.com/sitemap.xml
+Sitemap: https://capitalnova.com/sitemap.xml

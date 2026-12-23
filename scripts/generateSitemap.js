@@ -1,39 +1,46 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { WINE_LIST } from '../src/data/wines.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const siteUrl = (process.env.SITE_URL || 'https://ambivineyards.com').replace(/\/+$/, '');
+const rawSiteUrl =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://capitalnova.com');
 
-const staticPaths = [
-  '/',
-  '/stores',
-  '/book-tour',
-  '/partner',
-  '/our-story',
-  '/our-vineyards',
-  '/our-people',
-  '/wishlist'
+const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+
+const routes = [
+  { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/about', priority: '0.8', changefreq: 'monthly' },
+  { path: '/services', priority: '0.9', changefreq: 'weekly' },
+  { path: '/contact', priority: '0.8', changefreq: 'monthly' },
+  { path: '/payment', priority: '0.8', changefreq: 'monthly' },
+  { path: '/investor', priority: '0.7', changefreq: 'monthly' },
+  { path: '/complaints', priority: '0.7', changefreq: 'monthly' },
+  { path: '/kyc', priority: '0.7', changefreq: 'monthly' },
+  { path: '/alerts', priority: '0.7', changefreq: 'monthly' },
+  { path: '/disclaimer', priority: '0.5', changefreq: 'yearly' },
+  { path: '/terms', priority: '0.5', changefreq: 'yearly' },
+  { path: '/refund', priority: '0.5', changefreq: 'yearly' },
+  { path: '/aml', priority: '0.5', changefreq: 'yearly' },
+  { path: '/privacy', priority: '0.5', changefreq: 'yearly' },
 ];
 
-const categoryPaths = ['/wines/red', '/wines/white', '/wines/rose', '/wines/beer'];
-const detailPaths = WINE_LIST.map(w => `/wine/${w.id}`);
-
-const urls = [...staticPaths, ...categoryPaths, ...detailPaths];
 const lastmod = new Date().toISOString().split('T')[0];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
+${routes
   .map(
-    (u) => `  <url>
-    <loc>${siteUrl}${u}</loc>
+    (r) => `  <url>
+    <loc>${siteUrl}${r.path}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${u === '/' ? '1.0' : '0.7'}</priority>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
   </url>`
   )
   .join('\n')}
@@ -42,4 +49,4 @@ ${urls
 
 const outPath = path.join(__dirname, '..', 'public', 'sitemap.xml');
 fs.writeFileSync(outPath, xml, 'utf8');
-console.log(`Sitemap generated: ${outPath}`);
+console.log(`Sitemap generated: ${outPath} (${routes.length} routes for ${siteUrl})`);
