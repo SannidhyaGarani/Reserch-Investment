@@ -5,16 +5,20 @@ import {
   Check, AlertCircle
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 const PaymentSection = () => {
+  const { content } = useSiteContent();
+  const p = content.payment;
+  const g = content.global;
   const [copied, setCopied] = useState(null);
 
   const bankDetails = {
-    accountName: "CAPITAL NOVA",
-    accountNumber: "50200116853029",
-    ifsc: "HDFC0006155",
-    bankName: "HDFC Bank, Nipaniya Branch",
-    upiId: "capitalnova.ra@validhdfc",
+    accountName: p.accountName,
+    accountNumber: p.accountNumber,
+    ifsc: p.ifsc,
+    bankName: p.bankName,
+    upiId: p.upiId,
   };
 
   const handleCopy = async (text, field) => {
@@ -35,19 +39,19 @@ const PaymentSection = () => {
         <div className="max-w-3xl mb-12 space-y-2.5">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             <Lock size={14} />
-            <span>Authorized Corporate Payment Gateway</span>
+            <span>{p.eyebrow}</span>
           </div>
 
           <h2
             className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-[1.2]"
             style={{ color: 'var(--text-primary)' }}
           >
-            Secure Activation For{' '}
-            <span className="text-[#2EB2B6]">Institutional Research Desks.</span>
+            {p.headingStart}{' '}
+            <span className="text-[#2EB2B6]">{p.headingHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            All subscription payments are strictly routed through verified SEBI-compliant corporate bank accounts. We do not accept cash or personal account transfers under any circumstance.
+            {p.subtitle}
           </p>
         </div>
 
@@ -92,8 +96,8 @@ const PaymentSection = () => {
               >
                 <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-[#2EB2B6] via-[#6E74E6] to-[#2EB2B6] opacity-75 animate-laser pointer-events-none" />
                 <img
-                  src="/img/upi-qr.png"
-                  alt="Capital Nova Official UPI QR Code"
+                  src={p.qrImageUrl || "/img/upi-qr.png"}
+                  alt="Official UPI QR Code"
                   className="w-full h-full object-contain"
                   onError={(e) => {
                     e.target.style.display = 'none';
@@ -134,7 +138,7 @@ const PaymentSection = () => {
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
             >
               <ShieldCheck size={14} className="text-[#00A76F]" />
-              <span>GPay • PhonePe • Paytm • BHIM Verified</span>
+              <span>{p.upiFooterText}</span>
             </div>
           </div>
 
@@ -161,7 +165,7 @@ const PaymentSection = () => {
 
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#00A76F]/10 border border-[#00A76F]/25 text-[#00A76F] text-xs font-bold">
                   <Check size={14} />
-                  <span>SEBI Designated Account</span>
+                  <span>{p.bankBadge}</span>
                 </div>
               </div>
 
@@ -212,14 +216,14 @@ const PaymentSection = () => {
                   <span>Mandatory Statutory Compliance:</span>
                 </div>
                 <p style={{ color: 'var(--text-secondary)' }}>
-                  After completing the transfer, please share the transaction reference / UTR via WhatsApp or Email along with your PAN card details to instantly trigger KYC verification and research desk activation.
+                  {p.complianceNotice}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <a
-                href="https://wa.me/919098693674?text=Hi%20Capital%20Nova,%20I%20have%20completed%20the%20payment%20transfer."
+                href={`https://wa.me/${g.whatsappNumber}?text=${encodeURIComponent(`Hi ${g.brandPart1} ${g.brandPart2}, I have completed the payment transfer.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-[14px] bg-[#00A76F] hover:bg-[#0D9488] text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_8px_18px_rgba(0,167,111,0.28)]"
@@ -229,7 +233,7 @@ const PaymentSection = () => {
               </a>
 
               <span className="text-xs font-mono-num font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Support Helpline: +91 90986 93674
+                Support Helpline: {g.phonePrimary}
               </span>
             </div>
           </div>

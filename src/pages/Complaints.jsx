@@ -4,16 +4,24 @@ import {
   FileText, CheckCircle, AlertCircle, Download,
   Calendar, BarChart3, PieChart
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const Complaints = () => {
+  const { content } = useSiteContent();
+  const cm = content.complaints;
+  const summaryRows = Array.isArray(cm.summaryRows) ? cm.summaryRows : [];
+  const monthlyRows = Array.isArray(cm.monthlyRows) ? cm.monthlyRows : [];
+  const yearlyRows = Array.isArray(cm.yearlyRows) ? cm.yearlyRows : [];
+  const auditRows = Array.isArray(cm.auditRows) ? cm.auditRows : [];
   const tableHeaderStyle = "px-6 py-4 text-left text-xs font-bold uppercase tracking-wider border-b";
   const tableDataStyle = "px-6 py-4 text-sm font-semibold border-b";
 
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Complaints Data & Audit"
-        subtitle="Data & Monthly Trends"
+        title={cm.heroTitle}
+        subtitle={cm.heroSubtitle}
+        backgroundImage={cm.heroImage}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 space-y-16">
@@ -49,11 +57,7 @@ const Complaints = () => {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { from: "Directly from Investors", pending: "NIL", received: "NIL", resolved: "NIL", total: "NIL", over3: "NIL", avg: "NIL" },
-                  { from: "SEBI Scores", pending: "NIL", received: "NIL", resolved: "NIL", total: "NIL", over3: "NIL", avg: "NIL" },
-                  { from: "Other Sources (If Any)", pending: "NIL", received: "NIL", resolved: "NIL", total: "NIL", over3: "NIL", avg: "NIL" },
-                ].map((row, idx) => (
+                {summaryRows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#2EB2B6]/[0.04] transition-colors">
                     <th scope="row" className={`${tableDataStyle} font-bold text-left`} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>{row.from}</th>
                     <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{row.pending}</td>
@@ -110,18 +114,7 @@ const Complaints = () => {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { month: "Feb-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Mar-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Apr-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "May-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Jun-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Jul-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Aug-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Sep-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Oct-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { month: "Nov-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                ].map((row, idx) => (
+                {monthlyRows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#2EB2B6]/[0.04] transition-colors">
                     <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>{idx + 1}</td>
                     <th scope="row" className={`${tableDataStyle} font-bold text-left`} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>{row.month}</th>
@@ -166,12 +159,7 @@ const Complaints = () => {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { year: "2022-2023", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { year: "2023-2024", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { year: "2024-2025", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                  { year: "2025-2026", cf: "NIL", received: "NIL", resolved: "NIL", pending: "NIL" },
-                ].map((row, idx) => (
+                {yearlyRows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#2EB2B6]/[0.04] transition-colors">
                     <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>{idx + 1}</td>
                     <th scope="row" className={`${tableDataStyle} font-bold text-left`} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>{row.year}</th>
@@ -223,26 +211,7 @@ const Complaints = () => {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { year: "FY 2023-24", status: "N/A", remarks: "N/A" },
-                  { year: "FY 2024-25", status: "N/A", remarks: "N/A" },
-                  {
-                    year: "FY 2025-26",
-                    status: "Done",
-                    remarks: (
-                      <a
-                        href="/Audit Report 2025-26.pdf"
-                        download="Audit Report 2025-26.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#00A76F] hover:text-[#0D9488] font-bold underline transition-colors cursor-pointer"
-                      >
-                        <Download size={14} />
-                        Download
-                      </a>
-                    )
-                  },
-                ].map((row, idx) => (
+                {auditRows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#2EB2B6]/[0.04] transition-colors">
                     <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>{idx + 1}</td>
                     <th scope="row" className={`${tableDataStyle} font-bold text-left`} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>{row.year}</th>
@@ -253,7 +222,22 @@ const Complaints = () => {
                         <CheckCircle size={12} /> {row.status}
                       </span>
                     </td>
-                    <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{row.remarks}</td>
+                    <td className={tableDataStyle} style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      {row.pdfUrl ? (
+                        <a
+                          href={row.pdfUrl}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[#00A76F] hover:text-[#0D9488] font-bold underline transition-colors cursor-pointer"
+                        >
+                          <Download size={14} />
+                          {row.remarks || "Download"}
+                        </a>
+                      ) : (
+                        row.remarks
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -266,8 +250,7 @@ const Complaints = () => {
           <div className="flex items-center gap-4" style={{ color: 'var(--text-secondary)' }}>
             <AlertCircle size={20} className="text-[#2EB2B6] shrink-0" />
             <p className="text-xs sm:text-sm font-medium leading-relaxed">
-              * Resolved includes complaints which are closed within the specified timeframes as per SEBI regulations.
-              # Pending includes complaints which are currently under review.
+              {cm.footnote}
             </p>
           </div>
           <div
@@ -276,7 +259,7 @@ const Complaints = () => {
           >
             <FileText size={16} className="text-[#0D9488]" />
             <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
-              Last Updated: March 2026
+              {cm.lastUpdated}
             </span>
           </div>
         </div>

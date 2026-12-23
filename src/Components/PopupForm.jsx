@@ -4,8 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, User, Mail, Send, Loader2, Sparkles, ShieldCheck } from 'lucide-react';
 import { db } from '../Firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const PopupForm = () => {
+    const { content } = useSiteContent();
+    const g = content.global;
     const location = useLocation();
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
@@ -25,7 +28,7 @@ const PopupForm = () => {
                 hasSeenPopup = false;
             }
             const isHomePage = location.pathname === '/';
-            if (!hasSeenPopup && isHomePage) {
+            if (!hasSeenPopup && isHomePage && g.popupEnabled !== false) {
                 setIsOpen(true);
             }
         }, 3500);
@@ -37,7 +40,7 @@ const PopupForm = () => {
             clearTimeout(timer);
             window.removeEventListener('open-popup', handleManualOpen);
         };
-    }, [location.pathname]);
+    }, [location.pathname, g.popupEnabled]);
 
     const closePopup = (e) => {
         if (e && typeof e.stopPropagation === 'function') {
@@ -83,9 +86,9 @@ const PopupForm = () => {
                 source: window.location.pathname
             });
 
-            const message = `Hello Capital Nova Desk! I want to request a research analyst consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
+            const message = `Hello ${g.brandPart1} ${g.brandPart2} Desk! I want to request a research analyst consultation.\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Email:* ${email}`;
             const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/${g.whatsappNumber}?text=${encodedMessage}`;
 
             try {
                 sessionStorage.setItem('hasSeenPopup', 'true');
@@ -164,13 +167,13 @@ const PopupForm = () => {
                                     }}
                                 >
                                     <Sparkles size={12} className="text-[#2EB2B6]" />
-                                    <span>SEBI Reg. Research Analyst Desk</span>
+                                    <span>{g.popupBadge}</span>
                                 </div>
                                 <h3 className="text-2xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
-                                    Connect With Research Desk
+                                    {g.popupTitle}
                                 </h3>
                                 <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-                                    Speak directly with an accredited research strategist.
+                                    {g.popupSubtitle}
                                 </p>
                             </div>
 
@@ -248,7 +251,7 @@ const PopupForm = () => {
                                     ) : (
                                         <>
                                             <Send size={15} />
-                                            <span>Connect With Research Desk</span>
+                                            <span>{g.popupButtonText}</span>
                                         </>
                                     )}
                                 </button>
@@ -259,7 +262,7 @@ const PopupForm = () => {
                                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
                             >
                                 <ShieldCheck size={13} className="text-[#00A76F]" />
-                                <span>SEBI Registered RA · INH000009427</span>
+                                <span>{g.popupFooterNote}</span>
                             </div>
                         </div>
                     </motion.div>

@@ -5,13 +5,16 @@ import './index.css'
 import App from './App.jsx'
 import { AnimationProvider } from './context/AnimationContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
+import { SiteContentProvider } from './context/SiteContentContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider>
         <AnimationProvider>
-          <App />
+          <SiteContentProvider>
+            <App />
+          </SiteContentProvider>
         </AnimationProvider>
       </ThemeProvider>
     </BrowserRouter>

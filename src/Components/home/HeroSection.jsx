@@ -5,62 +5,15 @@ import {
   CheckCircle2, ChevronRight, Lock, TrendingUp, Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const HeroSection = () => {
-  const [activeTab, setActiveTab] = useState('index');
-
-  const strategies = {
-    index: {
-      label: "Index Options",
-      type: "INDEX DERIVATIVES",
-      instrument: "BANKNIFTY 52200 CE",
-      category: "Intraday Momentum • VWAP Break",
-      entry: "₹345 - ₹352",
-      stopLoss: "₹295",
-      target1: "₹440",
-      target2: "₹530",
-      riskReward: "1:2.5 R:R",
-      confluence: 94,
-      status: "TARGET 1 ACHIEVED (+27.5%)",
-      indicators: ["VWAP Breakout", "+14.2% OI Buildup", "Block Sweep"],
-      gain: "+₹4,250 / Lot",
-      sparkline: "M 0 28 L 16 25 L 30 27 L 48 18 L 62 20 L 82 9 L 100 3"
-    },
-    equity: {
-      label: "Equity Cash",
-      type: "EQUITY CASH & SWING",
-      instrument: "BHARTIARTL (NSE)",
-      category: "Positional Swing • 3-5 Days",
-      entry: "₹1,620 - ₹1,630",
-      stopLoss: "₹1,580",
-      target1: "₹1,710",
-      target2: "₹1,780",
-      riskReward: "1:2.8 R:R",
-      confluence: 91,
-      status: "ACCUMULATION ZONE ACTIVE",
-      indicators: ["20 EMA Support", "Sector Alpha", "Volume Spike"],
-      gain: "+9.2% Expected",
-      sparkline: "M 0 26 L 20 22 L 38 24 L 56 15 L 74 12 L 88 7 L 100 2"
-    },
-    stock_opt: {
-      label: "Stock Options",
-      type: "STOCK DERIVATIVES",
-      instrument: "RELIANCE 1300 CE",
-      category: "Expiry Breakout • High Beta",
-      entry: "₹28.5 - ₹29.5",
-      stopLoss: "₹21.0",
-      target1: "₹42.0",
-      target2: "₹55.0",
-      riskReward: "1:2.3 R:R",
-      confluence: 88,
-      status: "MOMENTUM BREAKOUT LIVE",
-      indicators: ["Range Break", "Call Unwinding", "Delivery Surge"],
-      gain: "+45.8% Target",
-      sparkline: "M 0 29 L 18 27 L 34 21 L 52 22 L 70 11 L 86 8 L 100 2"
-    }
-  };
-
-  const currentStrat = strategies[activeTab];
+  const { content } = useSiteContent();
+  const h = content.hero;
+  const strategyList = Array.isArray(h.strategies) && h.strategies.length > 0 ? h.strategies : [];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const safeIdx = activeIdx < strategyList.length ? activeIdx : 0;
+  const currentStrat = strategyList[safeIdx] || strategyList[0] || {};
 
   const avatars = [
     { initials: "RK", bg: "from-[#2EB2B6] to-[#0D9488]" },
@@ -74,6 +27,12 @@ const HeroSection = () => {
     <section className="relative pt-32 pb-14 sm:pt-36 sm:pb-16 md:pt-40 md:pb-20 overflow-hidden m-section-default">
       {/* Multyfi Hero Architectural Background: Multi-point Radial Aura + 72px Grid + Concentric Orbital Rings */}
       <div className="absolute inset-0 pointer-events-none z-0">
+        {h.heroBgImage && (
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-[0.06]"
+            style={{ backgroundImage: `url('${h.heroBgImage}')` }}
+          />
+        )}
         <div className="absolute inset-0 multyfi-hero-aura" />
         <div className="absolute inset-0 multyfi-grid opacity-70" />
         <div className="absolute -right-28 -top-24 md:-right-20 md:-top-16 w-[520px] h-[520px] rounded-full border border-[#0C68E9]/15" />
@@ -103,7 +62,7 @@ const HeroSection = () => {
               </span>
               <Sparkles size={13} className="text-[#6E74E6]" />
               <span className="text-xs font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
-                Trusted by Disciplined Market Participants
+                {h.badgeText}
               </span>
             </motion.div>
 
@@ -118,14 +77,14 @@ const HeroSection = () => {
                 className="font-barlow font-extrabold tracking-[-0.025em] leading-[1.08] text-[28px] sm:text-[40px] md:text-[52px]"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Precision Market <span className="text-[#2EB2B6]">Transparent</span>
-                <span className="block">Research Intelligence.</span>
+                {h.headlineStart} <span className="text-[#2EB2B6]">{h.headlineHighlight}</span>
+                <span className="block">{h.headlineEnd}</span>
               </h1>
               <p
                 className="text-sm sm:text-base md:text-[18px] leading-[1.65] max-w-[500px] mx-auto lg:mx-0"
                 style={{ color: 'var(--text-muted)' }}
               >
-                Replace emotional trading and guesswork with institutional-grade risk parameters, structured index analytics, and SEBI-regulated execution frameworks.
+                {h.subtitle}
               </p>
             </motion.div>
 
@@ -146,8 +105,8 @@ const HeroSection = () => {
               >
                 <ShieldCheck size={17} className="text-[#0D9488]" />
                 <div className="flex items-center gap-1.5 text-xs font-bold">
-                  <span style={{ color: 'var(--text-primary)' }}>SEBI</span>
-                  <span style={{ color: 'var(--text-muted)' }}>Registered Research Analyst • INH000009427</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{h.sebiBadgeLabel}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>{h.sebiBadgeText}</span>
                 </div>
               </div>
 
@@ -170,10 +129,10 @@ const HeroSection = () => {
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} size={13} className="fill-[#FFB900] text-[#FFB900]" />
                     ))}
-                    <span className="text-xs font-extrabold ml-1" style={{ color: 'var(--text-primary)' }}>4.9</span>
+                    <span className="text-xs font-extrabold ml-1" style={{ color: 'var(--text-primary)' }}>{h.rating}</span>
                   </div>
                   <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                    10+ Yrs Experience • BASL Enrolment #1155
+                    {h.ratingNote}
                   </p>
                 </div>
               </div>
@@ -187,15 +146,15 @@ const HeroSection = () => {
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 w-full sm:w-auto pt-1"
             >
               <Link
-                to="/services"
+                to={h.primaryCtaLink || "/services"}
                 className="w-full sm:w-auto px-6 py-3.5 rounded-[16px] m-btn-ink text-sm flex items-center justify-center gap-2.5 cursor-pointer group"
               >
-                <span>Explore Research Desk</span>
+                <span>{h.primaryCtaText}</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <Link
-                to="/investor"
+                to={h.secondaryCtaLink || "/investor"}
                 className="w-full sm:w-auto px-5 py-3.5 rounded-[16px] border text-sm font-bold flex items-center justify-center gap-2 transition-all hover:border-[#2EB2B6] hover:text-[#0D9488] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-paper)',
@@ -204,21 +163,17 @@ const HeroSection = () => {
                 }}
               >
                 <ShieldCheck size={16} className="text-[#2EB2B6]" />
-                <span>Verify SEBI Filing</span>
+                <span>{h.secondaryCtaText}</span>
               </Link>
             </motion.div>
 
             {/* Trust Micro-Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#00A76F]" /> 1:2 to 1:3+ R:R
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#00A76F]" /> Zero Profit Sharing
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#00A76F]" /> Official SMS Dispatch
-              </span>
+              {(Array.isArray(h.trustBadges) ? h.trustBadges : []).map((badge, idx) => (
+                <span key={idx} className="flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#00A76F]" /> {badge}
+                </span>
+              ))}
             </div>
 
           </div>
@@ -237,29 +192,30 @@ const HeroSection = () => {
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#00A76F] animate-pulse" />
                   <span className="text-xs font-bold tracking-wide uppercase" style={{ color: 'var(--text-primary)' }}>
-                    Live Research Radar
+                    {h.terminalTitle}
                   </span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#00A76F]/10 text-[#00A76F] text-[10px] font-bold font-mono-num">
-                  1:2.5+ R:R
+                  {h.terminalBadge}
                 </span>
               </div>
 
               {/* Sliding Tab Selector */}
               <div
-                className="grid grid-cols-3 gap-1 p-1 rounded-[14px] my-4 border relative"
+                className="grid gap-1 p-1 rounded-[14px] my-4 border relative"
                 style={{
                   backgroundColor: 'var(--bg-subtle)',
                   borderColor: 'var(--border-subtle)',
+                  gridTemplateColumns: `repeat(${Math.max(1, Math.min(strategyList.length, 3))}, minmax(0, 1fr))`,
                 }}
               >
-                {Object.entries(strategies).map(([key, strat]) => {
-                  const isSelected = activeTab === key;
+                {strategyList.map((strat, idx) => {
+                  const isSelected = safeIdx === idx;
                   return (
                     <button
-                      key={key}
+                      key={strat.key || idx}
                       type="button"
-                      onClick={() => setActiveTab(key)}
+                      onClick={() => setActiveIdx(idx)}
                       className={`relative py-2 text-[11px] font-bold rounded-[10px] transition-colors cursor-pointer z-10 ${
                         isSelected ? 'text-white' : 'hover:text-[#0D9488]'
                       }`}
@@ -281,7 +237,7 @@ const HeroSection = () => {
               {/* Active Signal Content */}
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeTab}
+                  key={safeIdx}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
@@ -349,7 +305,7 @@ const HeroSection = () => {
 
                   {/* Triggers */}
                   <div className="flex flex-wrap gap-1.5">
-                    {currentStrat.indicators.map((ind, i) => (
+                    {(Array.isArray(currentStrat.indicators) ? currentStrat.indicators : []).map((ind, i) => (
                       <span
                         key={i}
                         className="px-2.5 py-1 rounded-lg border text-[10px] font-semibold"
@@ -385,10 +341,10 @@ const HeroSection = () => {
 
                   {/* Primary Multyfi Teal Full-Width Button */}
                   <Link
-                    to="/services"
+                    to={h.terminalCtaLink || "/services"}
                     className="w-full min-h-[48px] rounded-[14px] m-btn-teal text-sm flex items-center justify-center gap-2 group cursor-pointer"
                   >
-                    <span>Explore Research Desks</span>
+                    <span>{h.terminalCtaText}</span>
                     <ChevronRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
                   </Link>
 
@@ -399,7 +355,7 @@ const HeroSection = () => {
                     style={{ backgroundColor: 'var(--bg-subtle)' }}
                   >
                     <Lock size={12} />
-                    <span>SEBI Registered RA · INH000009427</span>
+                    <span>{h.terminalFooterText}</span>
                   </Link>
                 </motion.div>
               </AnimatePresence>

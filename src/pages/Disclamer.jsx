@@ -2,14 +2,19 @@ import React from 'react';
 import PageHero from '../Components/PageHero';
 import { AlertTriangle, ShieldCheck, FileText, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const Disclaimer = () => {
+  const { content } = useSiteContent();
+  const d = content.disclaimer;
+  const g = content.global;
+
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Legal & Regulatory Disclaimer"
-        subtitle="Mandatory Statutory Disclosures under SEBI Regulations"
-        backgroundImage="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop"
+        title={d.heroTitle}
+        subtitle={d.heroSubtitle}
+        backgroundImage={d.heroImage}
       />
 
       <section className="pb-16 pt-12">
@@ -21,20 +26,20 @@ const Disclaimer = () => {
               <ShieldCheck size={30} className="text-[#2EB2B6] mb-5" />
               <h3 className="text-xs uppercase tracking-widest text-[#0D9488] mb-1.5 font-bold">SEBI Registration</h3>
               <h4 className="text-2xl font-extrabold font-barlow mb-4" style={{ color: 'var(--text-primary)' }}>
-                Capital Nova
+                {d.entityName}
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 <p>
-                  We are registered as a Research Analyst Entity under SEBI (Research Analyst) Regulations, 2014.{' '}
-                  <span className="text-[#0D9488] font-mono-num font-bold">SEBI Registration No: INH000009427</span>.
+                  {d.registrationText}{' '}
+                  <span className="text-[#0D9488] font-mono-num font-bold">SEBI Registration No: {g.sebiReg}</span>.
                 </p>
                 <p>
-                  We are also enlisted with BSE under the{' '}
-                  <span className="text-[#B76E00] font-mono-num font-bold">BSE Enlistment No: 5543</span> and BASL Membership No:{' '}
-                  <span className="font-mono-num font-bold" style={{ color: 'var(--text-primary)' }}>1155</span>.
+                  {d.bseText}{' '}
+                  <span className="text-[#B76E00] font-mono-num font-bold">BSE Enlistment No: {g.bseEnlistment}</span> and BASL Membership No:{' '}
+                  <span className="font-mono-num font-bold" style={{ color: 'var(--text-primary)' }}>{g.baslNo}</span>.
                 </p>
                 <p>
-                  The entity or its associates have not been debarred/suspended by SEBI or any other regulatory authority for accessing or dealing in the securities market.
+                  {d.debarredText}
                 </p>
               </div>
             </div>
@@ -47,7 +52,7 @@ const Disclaimer = () => {
                   Terms &amp; Conditions
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
-                  Detailed conditions of research reports and recommendations are formally structured in our Terms of Service document.
+                  {d.termsSummary}
                 </p>
               </div>
               <Link to="/terms" className="w-full py-3 rounded-[14px] m-btn-teal text-xs text-center">
@@ -64,9 +69,9 @@ const Disclaimer = () => {
                 Research Dissemination
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>The information on this platform is derived from technical and fundamental data believed to be reliable. However, we do not warrant its complete accuracy or future outcome.</p>
-                <p>Research material does not constitute an offer to buy or sell securities. It should not form the basis of any legal contract.</p>
-                <p>Market movements are inherently probabilistic. Past performance or simulated backtests do not guarantee future performance.</p>
+                {(Array.isArray(d.disseminationParagraphs) ? d.disseminationParagraphs : []).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
               </div>
             </div>
 
@@ -79,10 +84,11 @@ const Disclaimer = () => {
                 Market Volatility &amp; Loss Risks
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>Trading in derivatives (Options &amp; Futures) and equity cash involves substantial market risk, including the possibility of capital depletion.</p>
-                <p>Clients are encouraged to execute positions strictly within their allocated risk capital and never over-leverage accounts.</p>
+                {(Array.isArray(d.riskParagraphs) ? d.riskParagraphs : []).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
                 <p className="text-[#FF5630] font-bold">
-                  Capital Nova bears zero liability for individual execution delays, slippages, or broker outages.
+                  {d.liabilityNote}
                 </p>
               </div>
             </div>

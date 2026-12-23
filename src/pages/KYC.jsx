@@ -8,8 +8,11 @@ import {
 import PageHero from '../Components/PageHero';
 import { db } from '../Firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const KYC = () => {
+  const { content } = useSiteContent();
+  const k = content.kyc;
   const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -106,9 +109,9 @@ const KYC = () => {
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Client KYC & Agreement Portal"
-        subtitle="Mandatory Statutory Onboarding under SEBI Guidelines"
-        backgroundImage="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop"
+        title={k.heroTitle}
+        subtitle={k.heroSubtitle}
+        backgroundImage={k.heroImage}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 relative z-20">
@@ -123,10 +126,10 @@ const KYC = () => {
             </div>
             <div>
               <h2 className="text-2xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
-                Identity Verification Details
+                {k.formTitle}
               </h2>
               <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488] mt-0.5">
-                SEBI Mandated Due Diligence Form
+                {k.formSubtitle}
               </p>
             </div>
           </div>
@@ -372,7 +375,7 @@ const KYC = () => {
 
           <p className="text-center mt-7 text-[11px] font-semibold uppercase tracking-wider flex items-center justify-center gap-2" style={{ color: 'var(--text-muted)' }}>
             <Lock size={12} className="text-[#00A76F]" />
-            <span>256-Bit SSL Encrypted Statutory Transmission</span>
+            <span>{k.securityNote}</span>
           </p>
         </motion.div>
       </div>

@@ -1,14 +1,18 @@
 import React from 'react';
 import PageHero from '../Components/PageHero';
 import { ShieldAlert, Fingerprint, Search, FileWarning } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const AMLPolicy = () => {
+  const { content } = useSiteContent();
+  const a = content.aml;
+
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Anti-Money Laundering (AML) Policy"
-        subtitle="Frameworks and Verification Standards Aligned with PMLA, 2002"
-        backgroundImage="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+        title={a.heroTitle}
+        subtitle={a.heroSubtitle}
+        backgroundImage={a.heroImage}
       />
 
       <section className="pb-16 pt-12">
@@ -23,12 +27,9 @@ const AMLPolicy = () => {
                 PMLA 2002 Compliance
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>
-                  Capital Nova adheres strictly to the Prevention of Money Laundering Act, 2002 (PMLA) and the rules and regulations issued by SEBI from time to time.
-                </p>
-                <p>
-                  Our internal policies and procedures are designed to prevent money laundering and terrorist financing, ensuring full compliance with regulatory norms.
-                </p>
+                {(Array.isArray(a.frameworkParagraphs) ? a.frameworkParagraphs : []).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
               </div>
             </div>
 
@@ -40,11 +41,11 @@ const AMLPolicy = () => {
                   Client Identification
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
-                  Before onboarding any client, we collect verifiable identity documents (PAN and Aadhaar) to ensure customer due diligence (CDD).
+                  {a.cddDesc}
                 </p>
               </div>
               <div className="p-3.5 m-card-ice rounded-xl text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                Mandatory KYC Verification for all fee-paying participants.
+                {a.cddNote}
               </div>
             </div>
 
@@ -57,9 +58,9 @@ const AMLPolicy = () => {
                 Transaction Monitoring
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>All subscription payments must originate from verified bank accounts registered in the name of the client.</p>
+                <p>{a.monitoringText}</p>
                 <p className="text-[#B76E00] font-bold">
-                  Third-party payments or cash deposits are strictly prohibited and immediately flagged for audit.
+                  {a.monitoringWarning}
                 </p>
               </div>
             </div>
@@ -73,7 +74,7 @@ const AMLPolicy = () => {
                 Statutory Record Retention
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>Client onboarding records, KYC documents, and payment transaction logs are retained securely for a minimum period of 5 years as prescribed under SEBI guidelines.</p>
+                <p>{a.retentionText}</p>
               </div>
             </div>
 

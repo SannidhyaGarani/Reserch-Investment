@@ -1,7 +1,12 @@
 import React from 'react';
 import { ShieldCheck, Award, ExternalLink, Check } from 'lucide-react';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const TrustSection = () => {
+  const { content } = useSiteContent();
+  const t = content.trustSection;
+  const g = content.global;
+  const pillars = Array.isArray(t.pillars) ? t.pillars : [];
   return (
     <section className="py-16 md:py-20 m-section-paper relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -10,18 +15,18 @@ const TrustSection = () => {
         <div className="mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             <ShieldCheck size={14} />
-            <span>Statutory Regulatory Accreditation</span>
+            <span>{t.eyebrow}</span>
           </div>
 
           <h2
             className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em]"
             style={{ color: 'var(--text-primary)' }}
           >
-            SEBI Authorized &amp; <span className="text-[#2EB2B6]">Regulated Entity</span>
+            {t.headingStart} <span className="text-[#2EB2B6]">{t.headingHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-base max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Operating under strict statutory oversight by the Securities and Exchange Board of India (SEBI) and BSE Administration &amp; Supervision Ltd (BASL).
+            {t.subtitle}
           </p>
         </div>
 
@@ -36,15 +41,15 @@ const TrustSection = () => {
               </div>
 
               <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#0D9488] mb-1.5">
-                Official Certification of Registration
+                {t.certEyebrow}
               </span>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold font-barlow tracking-tight mb-2" style={{ color: 'var(--text-primary)' }}>
-                CAPITAL NOVA
+                {t.certTitle}
               </h3>
 
               <p className="text-xs sm:text-sm max-w-md mb-7" style={{ color: 'var(--text-muted)' }}>
-                Registered Research Analyst under SEBI (Research Analysts) Regulations, 2014.
+                {t.certDesc}
               </p>
 
               {/* Registration Blocks */}
@@ -54,7 +59,7 @@ const TrustSection = () => {
                     SEBI Registration No.
                   </span>
                   <span className="text-xl sm:text-2xl font-mono-num font-extrabold text-[#0D9488] tracking-wider">
-                    INH000009427
+                    {g.sebiReg}
                   </span>
                 </div>
 
@@ -63,19 +68,14 @@ const TrustSection = () => {
                     BASL Membership Enrolment
                   </span>
                   <span className="text-xl sm:text-2xl font-mono-num font-extrabold text-[#B76E00] tracking-wider">
-                    # 1155
+                    # {g.baslNo}
                   </span>
                 </div>
               </div>
 
               {/* Four Pillars */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full mb-7 text-left">
-                {[
-                  { text: "No Profit Sharing", sub: "Strict Fee Structure" },
-                  { text: "No Demat Control", sub: "You Retain 100% Funds" },
-                  { text: "No Assured Returns", sub: "Pure Research Truth" },
-                  { text: "Official Direct SMS", sub: "Zero Telegram Tips" },
-                ].map((item, i) => (
+                {pillars.map((item, i) => (
                   <div
                     key={i}
                     className="p-3 rounded-xl border"
@@ -91,12 +91,12 @@ const TrustSection = () => {
               </div>
 
               <a
-                href="https://www.sebi.gov.in"
+                href={t.verifyBtnUrl || "https://www.sebi.gov.in"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-[14px] m-btn-ink text-xs uppercase tracking-wider"
               >
-                <span>Verify on Official SEBI Portal</span>
+                <span>{t.verifyBtnText}</span>
                 <ExternalLink size={14} />
               </a>
             </div>

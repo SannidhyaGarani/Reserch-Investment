@@ -1,32 +1,29 @@
 import React from 'react';
 import { AlertTriangle, ShieldAlert, ShieldCheck, Mail, Phone, MessageSquare, AlertCircle, Info } from 'lucide-react';
 import PageHero from '../Components/PageHero';
+import { useSiteContent } from '../context/SiteContentContext';
+
+const STEP_ICONS = [
+  <MessageSquare className="text-[#0D9488]" />,
+  <ShieldAlert className="text-[#B76E00]" />,
+  <AlertCircle className="text-[#FF5630]" />,
+];
 
 const Alerts = () => {
-  const points = [
-    {
-      icon: <MessageSquare className="text-[#0D9488]" />,
-      title: "Official SMS Communication Only",
-      description: "Our service delivery is strictly via official SMS only. Capital Nova does not use WhatsApp, Telegram, or any other social media platforms for research tips."
-    },
-    {
-      icon: <ShieldAlert className="text-[#B76E00]" />,
-      title: "Verify SEBI Credentials",
-      description: "Always verify our SEBI Registration details (INH000009427) directly on the SEBI official website before subscribing to any research service."
-    },
-    {
-      icon: <AlertCircle className="text-[#FF5630]" />,
-      title: "Authorized Corporate Accounts",
-      description: "We never authorize any individual to collect payments in personal UPI or bank accounts. All transactions must be made only through our official company channels."
-    }
-  ];
+  const { content } = useSiteContent();
+  const al = content.alerts;
+  const g = content.global;
+  const points = (Array.isArray(al.protectionSteps) ? al.protectionSteps : []).map((step, i) => ({
+    ...step,
+    icon: STEP_ICONS[i % STEP_ICONS.length],
+  }));
 
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Fraud Prevention & Impersonation Alert"
-        subtitle="Protecting Retail Investors Against Illegitimate Scammers"
-        backgroundImage="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+        title={al.heroTitle}
+        subtitle={al.heroSubtitle}
+        backgroundImage={al.heroImage}
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-10">
@@ -39,27 +36,19 @@ const Alerts = () => {
 
           <div className="relative z-10 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF5630]/12 border border-[#FF5630]/30 text-[#FF5630] text-xs font-bold uppercase tracking-wider">
-              <ShieldAlert size={14} /> Critical Security Notice
+              <ShieldAlert size={14} /> {al.noticeBadge}
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold font-barlow tracking-tight" style={{ color: 'var(--text-primary)' }}>
-              Be Aware of Impersonation Frauds
+              {al.heading}
             </h2>
 
             <div className="space-y-4 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              <p>
-                It has been brought to our attention that some fraudulent individuals and unauthorized Telegram channels are misusing our{' '}
-                <span className="text-[#0D9488] font-mono-num font-bold">SEBI Registration Number (INH000009427)</span>,{' '}
-                including our brand identity, PAN cards, and forged certificates to deceive retail traders with promises of guaranteed returns.
-              </p>
-              <p>
-                Please be informed that these malicious entities are{' '}
-                <span className="underline decoration-[#FF5630] font-bold" style={{ color: 'var(--text-primary)' }}>
-                  in no way connected to Capital Nova
-                </span>. We do not operate tip channels or promise assured returns.
-              </p>
+              {(Array.isArray(al.bodyParagraphs) ? al.bodyParagraphs : []).map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
               <div className="border-l-4 border-[#2EB2B6] pl-4 py-3 text-xs sm:text-sm font-medium rounded-r-xl" style={{ backgroundColor: 'var(--bg-paper)', color: 'var(--text-primary)' }}>
-                &ldquo;Capital Nova disclaims all liability for transactions carried out on unauthorized personal UPI accounts, crypto addresses, or third-party apps.&rdquo;
+                &ldquo;{al.quote}&rdquo;
               </div>
             </div>
           </div>
@@ -94,10 +83,10 @@ const Alerts = () => {
 
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold font-barlow mb-2" style={{ color: 'var(--text-primary)' }}>
-                Report Suspicious Activity
+                {al.reportTitle}
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                If someone contacts you on Telegram or WhatsApp claiming to be Capital Nova and asks for money in personal accounts or offers profit sharing, report it immediately:
+                {al.reportDesc}
               </p>
             </div>
 
@@ -105,18 +94,18 @@ const Alerts = () => {
               <div className="p-4 rounded-2xl m-card-ice flex flex-col items-center gap-1">
                 <Phone size={18} className="text-[#0D9488]" />
                 <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Compliance Hotline</p>
-                <p className="text-sm font-mono-num font-bold" style={{ color: 'var(--text-primary)' }}>+91 90986 93674</p>
+                <p className="text-sm font-mono-num font-bold" style={{ color: 'var(--text-primary)' }}>{g.phonePrimary}</p>
               </div>
               <div className="p-4 rounded-2xl m-card-ice flex flex-col items-center gap-1">
                 <Mail size={18} className="text-[#0D9488]" />
                 <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Official Support</p>
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>support@capitalnova.com</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{g.email}</p>
               </div>
             </div>
 
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFB900]/12 border border-[#FFB900]/30 text-[#B76E00] text-xs font-bold">
               <Info size={15} />
-              <span>Verify SEBI RA Status on: sebi.gov.in (INH000009427)</span>
+              <span>{al.verifyNote}</span>
             </div>
           </div>
         </div>

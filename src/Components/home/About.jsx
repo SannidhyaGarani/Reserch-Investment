@@ -4,30 +4,16 @@ import {
   ShieldCheck, Award, Target, CheckCircle2,
   XCircle, ArrowRight, Cpu, Activity
 } from 'lucide-react';
+import { useSiteContent } from '../../context/SiteContentContext';
+
+const PILLAR_ICONS = [Target, Activity, ShieldCheck];
 
 const About = () => {
-  const comparisonData = [
-    {
-      parameter: "Decision Process",
-      retail: "Tips, Telegram rumors & emotional bias",
-      firm: "Institutional order flow, OI analysis & VWAP confluence"
-    },
-    {
-      parameter: "Risk Management",
-      retail: "No stop loss / averaging losing positions",
-      firm: "Strict hard stop loss with 1:2 to 1:3 target risk-to-reward"
-    },
-    {
-      parameter: "Trade Frequency",
-      retail: "Overtrading 8-15 times daily out of boredom",
-      firm: "1-2 selective, high-probability setups per session"
-    },
-    {
-      parameter: "Regulatory Standing",
-      retail: "Unregistered finfluencers & telegram channels",
-      firm: "SEBI Registered Research Analyst (INH000009427)"
-    }
-  ];
+  const { content } = useSiteContent();
+  const a = content.aboutHome;
+  const comparisonData = Array.isArray(a.comparisonRows) ? a.comparisonRows : [];
+  const tags = Array.isArray(a.dossierTags) ? a.dossierTags : [];
+  const pillars = Array.isArray(a.pillars) ? a.pillars : [];
 
   return (
     <section id="about" className="py-16 md:py-20 m-section-subtle relative overflow-hidden">
@@ -37,19 +23,19 @@ const About = () => {
         <div className="max-w-3xl mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             <Cpu size={14} />
-            <span>The Capital Nova Methodology</span>
+            <span>{a.eyebrow}</span>
           </div>
 
           <h2
             className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-[1.2]"
             style={{ color: 'var(--text-primary)' }}
           >
-            Bridging The Gap Between{' '}
-            <span className="text-[#2EB2B6]">Raw Market Data &amp; Structured Action.</span>
+            {a.headingStart}{' '}
+            <span className="text-[#2EB2B6]">{a.headingHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Capital Nova was founded on one uncompromised premise: retail investors fail because they treat trading like a casino. We transform trading into a disciplined, data-backed business operation.
+            {a.subtitle}
           </p>
         </div>
 
@@ -61,15 +47,15 @@ const About = () => {
           >
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0D9488] block mb-1">
-                Comparison Overview
+                {a.matrixEyebrow}
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                Why 90% of Retailers Bleed Capital vs How We Operate
+                {a.matrixTitle}
               </h3>
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A76F]/10 border border-[#00A76F]/25 text-[#00A76F] text-xs font-bold shrink-0">
               <ShieldCheck size={15} />
-              <span>Capital Preservation First</span>
+              <span>{a.matrixBadge}</span>
             </div>
           </div>
 
@@ -127,34 +113,35 @@ const About = () => {
                 </div>
                 <div>
                   <span className="text-[11px] font-bold font-mono-num uppercase tracking-wider text-[#0D9488] block">
-                    SEBI Registration INH000009427
+                    {a.dossierBadge}
                   </span>
                   <h4 className="text-xl sm:text-2xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                    Capital Nova
+                    {a.dossierTitle}
                   </h4>
                   <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                    Head Research Analyst &amp; Strategist
+                    {a.dossierRole}
                   </p>
                 </div>
               </div>
 
               <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Operating with 10+ years of deep institutional domain expertise in Indian equities, derivatives, and algorithmic market profile analysis. We focus exclusively on risk-adjusted alpha generation.
+                {a.dossierDesc}
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-                <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-bold text-[#0D9488]">Zero Profit Share</div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Fixed Fee Research</div>
-                </div>
-                <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-bold text-[#00A76F]">No Demat Access</div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>You Hold 100% Control</div>
-                </div>
-                <div className="p-3.5 rounded-2xl border col-span-2 sm:col-span-1" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-bold text-[#F59E0B]">No Assured Return</div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>100% SEBI Compliant</div>
-                </div>
+                {tags.map((tag, i) => {
+                  const tagColors = ['text-[#0D9488]', 'text-[#00A76F]', 'text-[#F59E0B]'];
+                  return (
+                    <div
+                      key={i}
+                      className={`p-3.5 rounded-2xl border ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}
+                      style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}
+                    >
+                      <div className={`text-xs font-bold ${tagColors[i % tagColors.length]}`}>{tag.title}</div>
+                      <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{tag.sub}</div>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="pt-2">
@@ -162,7 +149,7 @@ const About = () => {
                   to="/about"
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#0D9488] hover:underline"
                 >
-                  <span>Read Full Firm Credentials</span>
+                  <span>{a.dossierLinkText}</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -171,24 +158,8 @@ const About = () => {
 
           {/* Core Analytical Pillars (Multyfi Ice-Cyan Cards) */}
           <div className="lg:col-span-5 space-y-4">
-            {[
-              {
-                icon: Target,
-                title: "Mathematical Risk Boundaries",
-                desc: "Every setup comes with an immutable Stop-Loss. If market structure invalidates the thesis, we exit instantly with minimal capital attrition."
-              },
-              {
-                icon: Activity,
-                title: "Derivatives Order Flow",
-                desc: "Tracking Smart Money through Open Interest accumulation, Option Greeks shifts, and Put-Call Ratio inflection points."
-              },
-              {
-                icon: ShieldCheck,
-                title: "Unconditional Transparency",
-                desc: "Publicly accessible complaints log, transparent compliance audits, and direct adherence to SEBI Research Analyst guidelines."
-              }
-            ].map((pillar, i) => {
-              const Icon = pillar.icon;
+            {pillars.map((pillar, i) => {
+              const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
               return (
                 <div key={i} className="p-5 rounded-[18px] m-card-ice group">
                   <div className="flex items-start gap-4">

@@ -19,8 +19,8 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#020617]">
-        <Loader2 className="animate-spin text-blue-500" size={40} />
+      <div className="min-h-screen flex items-center justify-center m-section-default">
+        <Loader2 className="animate-spin text-[#2EB2B6]" size={40} />
       </div>
     );
   }

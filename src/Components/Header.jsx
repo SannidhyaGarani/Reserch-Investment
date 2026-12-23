@@ -10,6 +10,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnimation } from '../context/AnimationContext';
 import { useTheme } from '../context/ThemeContext';
+import { useSiteContent } from '../context/SiteContentContext';
 import MarketTicker from './MarketTicker';
 
 const Navbar = () => {
@@ -20,6 +21,8 @@ const Navbar = () => {
   const [isPoliciesHovered, setIsPoliciesHovered] = useState(false);
   const { isPaused, toggleAnimation } = useAnimation();
   const { toggleTheme, isDark } = useTheme();
+  const { content } = useSiteContent();
+  const g = content.global;
   const location = useLocation();
 
   const navLinks = [
@@ -97,15 +100,23 @@ const Navbar = () => {
             </button>
 
             <Link to="/" className="flex items-center gap-2.5 group cursor-pointer">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] p-[1.5px] shadow-sm">
-                <div className="w-full h-full bg-[#0F172B] rounded-[10px] flex items-center justify-center">
-                  <div className="flex items-end gap-0.5 h-4">
-                    <span className="w-1 h-2.5 bg-[#2EB2B6] rounded-sm" />
-                    <span className="w-1 h-4 bg-[#00A76F] rounded-sm" />
-                    <span className="w-1 h-3 bg-[#6E74E6] rounded-sm" />
+              {g.logoUrl ? (
+                <img
+                  src={g.logoUrl}
+                  alt={`${g.brandPart1} ${g.brandPart2}`}
+                  className="w-9 h-9 rounded-xl object-contain"
+                />
+              ) : (
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] p-[1.5px] shadow-sm">
+                  <div className="w-full h-full bg-[#0F172B] rounded-[10px] flex items-center justify-center">
+                    <div className="flex items-end gap-0.5 h-4">
+                      <span className="w-1 h-2.5 bg-[#2EB2B6] rounded-sm" />
+                      <span className="w-1 h-4 bg-[#00A76F] rounded-sm" />
+                      <span className="w-1 h-3 bg-[#6E74E6] rounded-sm" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               <div className="flex flex-col">
                 <div className="flex items-baseline gap-1 font-barlow">
@@ -113,15 +124,15 @@ const Navbar = () => {
                     className="text-base sm:text-lg font-extrabold tracking-tight transition-colors"
                     style={{ color: 'var(--text-primary)' }}
                   >
-                    CAPITAL
+                    {g.brandPart1}
                   </span>
                   <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#2EB2B6]">
-                    NOVA
+                    {g.brandPart2}
                   </span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 text-[9.5px] font-mono-num tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00A76F]" />
-                  <span>SEBI RA: INH000009427</span>
+                  <span>SEBI RA: {g.sebiReg}</span>
                 </div>
               </div>
             </Link>
@@ -339,10 +350,10 @@ const Navbar = () => {
 
             {/* Primary Multyfi-Style Teal CTA Button */}
             <Link
-              to="/payment"
+              to={g.headerCtaLink || "/payment"}
               className="px-3.5 py-2 md:px-4 md:py-2 rounded-[10px] md:rounded-[12px] bg-[#2EB2B6] hover:bg-[#279A9D] text-white font-bold text-[12.5px] md:text-[13.5px] shadow-[0_4px_10px_rgba(46,178,182,0.28)] transition-all whitespace-nowrap cursor-pointer"
             >
-              Pay / Activate
+              {g.headerCtaText || "Pay / Activate"}
             </Link>
           </div>
         </motion.nav>
@@ -366,7 +377,7 @@ const Navbar = () => {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#00A76F]" />
                   <span className="text-xs font-mono-num text-[#0D9488] font-bold uppercase tracking-wider">
-                    SEBI RA: INH000009427
+                    SEBI RA: {g.sebiReg}
                   </span>
                 </div>
                 <button

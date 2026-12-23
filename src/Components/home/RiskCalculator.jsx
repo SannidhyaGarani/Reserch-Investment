@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const RiskCalculator = () => {
-  const [capital, setCapital] = useState(150000);
+  const { content } = useSiteContent();
+  const rc = content.riskCalculator;
+  const minCap = Number(rc.minCapital) || 25000;
+  const maxCap = Number(rc.maxCapital) || 1000000;
+  const stepCap = Number(rc.stepCapital) || 25000;
+  const [capital, setCapital] = useState(Number(rc.defaultCapital) || 150000);
   const [riskPercent, setRiskPercent] = useState(2);
 
   const maxRiskPerTrade = Math.round(capital * (riskPercent / 100));
@@ -54,15 +60,15 @@ const RiskCalculator = () => {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#182228] border border-[#94AFB4]/20 text-[#5EB8B6] text-xs font-bold uppercase tracking-wider">
             <Calculator size={14} />
-            <span>Interactive Risk Management Engine</span>
+            <span>{rc.badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold font-barlow text-white tracking-tight leading-tight">
-            Calculate Your <span className="text-[#2EB2B6]">Position Sizing</span> &amp; Expected R:R
+            {rc.headingStart} <span className="text-[#2EB2B6]">{rc.headingHighlight}</span> {rc.headingEnd}
           </h2>
 
           <p className="text-[#94AFB4] text-sm sm:text-base leading-relaxed">
-            Professional trading is not about predicting the market; it is strictly about controlling downside risk. Simulate your optimal capital allocation according to institutional risk models.
+            {rc.subtitle}
           </p>
         </div>
 
@@ -85,18 +91,18 @@ const RiskCalculator = () => {
                 <input
                   id="capital-slider"
                   type="range"
-                  min="25000"
-                  max="1000000"
-                  step="25000"
-                  value={capital}
+                  min={minCap}
+                  max={maxCap}
+                  step={stepCap}
+                  value={Math.min(maxCap, Math.max(minCap, capital))}
                   onChange={(e) => setCapital(Number(e.target.value))}
                   className="w-full h-2 bg-[#10181F] rounded-lg appearance-none cursor-pointer accent-[#2EB2B6]"
                 />
 
                 <div className="flex justify-between text-[11px] font-mono-num text-[#94AFB4]">
-                  <span>₹25,000 (Min)</span>
-                  <span>₹5,00,000</span>
-                  <span>₹10,00,000+ (HNI)</span>
+                  <span>₹{minCap.toLocaleString('en-IN')} (Min)</span>
+                  <span>₹{Math.round((minCap + maxCap) / 2).toLocaleString('en-IN')}</span>
+                  <span>₹{maxCap.toLocaleString('en-IN')}+ (HNI)</span>
                 </div>
               </div>
 
@@ -131,7 +137,7 @@ const RiskCalculator = () => {
               <div className="p-4 rounded-2xl bg-[#10181F]/70 border border-[#94AFB4]/15 flex items-start gap-3 text-xs text-[#94AFB4]">
                 <ShieldCheck size={18} className="text-[#2EB2B6] shrink-0 mt-0.5" />
                 <span>
-                  Capital Nova strictly enforces a maximum risk boundary of 2-3% per trade to guarantee capital resilience during drawdown periods.
+                  {rc.principleText}
                 </span>
               </div>
             </div>

@@ -5,8 +5,12 @@ import {
 } from 'lucide-react';
 import { db } from '../../Firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const Contact = () => {
+  const { content } = useSiteContent();
+  const c = content.contactHome;
+  const g = content.global;
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -38,9 +42,9 @@ const Contact = () => {
         timestamp: serverTimestamp(),
       });
 
-      const whatsappMessage = `Hello Capital Nova Desk, I have an inquiry:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
+      const whatsappMessage = `Hello ${g.brandPart1} ${g.brandPart2} Desk, I have an inquiry:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
       const encodedMessage = encodeURIComponent(whatsappMessage);
-      const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
+      const whatsappUrl = `https://wa.me/${g.whatsappNumber}?text=${encodedMessage}`;
 
       setSuccess(true);
       setFormData({ fullName: '', email: '', phone: '', message: '' });
@@ -71,19 +75,19 @@ const Contact = () => {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 <Headphones size={14} />
-                <span>Client Research Desk</span>
+                <span>{c.eyebrow}</span>
               </div>
 
               <h2
                 className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-[1.2]"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Connect With Our{' '}
-                <span className="text-[#2EB2B6]">Research Strategists.</span>
+                {c.headingStart}{' '}
+                <span className="text-[#2EB2B6]">{c.headingHighlight}</span>
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Have questions regarding research scope, risk parameters, or registration compliance? Reach out directly to our dedicated research analysts.
+                {c.subtitle}
               </p>
             </div>
 
@@ -96,22 +100,22 @@ const Contact = () => {
                 </span>
                 <div>
                   <div className="text-xs font-bold uppercase" style={{ color: 'var(--text-primary)' }}>
-                    Research Desk Active
+                    {c.statusTitle}
                   </div>
                   <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                    Mon - Fri: 9:00 AM – 6:00 PM IST
+                    {g.deskHours}
                   </div>
                 </div>
               </div>
               <span className="text-[11px] font-bold text-[#0D9488] bg-[#2EB2B6]/10 px-2.5 py-1 rounded-lg border border-[#2EB2B6]/25">
-                Avg Response &lt; 15m
+                {g.responseTime}
               </span>
             </div>
 
             {/* Direct Contact Cards */}
             <div className="space-y-3">
               <a
-                href="tel:+919098693674"
+                href={`tel:${(g.phonePrimary || '').replace(/\s+/g, '')}`}
                 className="p-4 rounded-2xl m-card-soft flex items-center gap-4 group"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#2EB2B6]/12 border border-[#2EB2B6]/25 flex items-center justify-center text-[#0D9488] shrink-0">
@@ -122,13 +126,13 @@ const Contact = () => {
                     Direct Hotline
                   </div>
                   <div className="text-base font-bold font-mono-num group-hover:text-[#0D9488] transition-colors" style={{ color: 'var(--text-primary)' }}>
-                    +91 90986 93674
+                    {g.phonePrimary}
                   </div>
                 </div>
               </a>
 
               <a
-                href="mailto:support@capitalnova.com"
+                href={`mailto:${g.email}`}
                 className="p-4 rounded-2xl m-card-soft flex items-center gap-4 group"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#0C68E9]/10 border border-[#0C68E9]/25 flex items-center justify-center text-[#0C68E9] shrink-0">
@@ -139,7 +143,7 @@ const Contact = () => {
                     Official Email
                   </div>
                   <div className="text-sm sm:text-base font-bold group-hover:text-[#0D9488] transition-colors" style={{ color: 'var(--text-primary)' }}>
-                    support@capitalnova.com
+                    {g.email}
                   </div>
                 </div>
               </a>
@@ -153,7 +157,7 @@ const Contact = () => {
                     Principal Office
                   </div>
                   <div className="text-xs leading-relaxed font-medium" style={{ color: 'var(--text-secondary)' }}>
-                    A-172 Kanak Avenue Colony, Lasudiya Mori, Indore, Madhya Pradesh 452010
+                    {g.address}
                   </div>
                 </div>
               </div>
@@ -164,10 +168,10 @@ const Contact = () => {
           <div className="lg:col-span-7 rounded-[28px] m-card m-top-accent p-7 sm:p-9">
             <div className="mb-6 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <h3 className="text-xl font-extrabold font-barlow mb-1" style={{ color: 'var(--text-primary)' }}>
-                Send Formal Research Inquiry
+                {c.formTitle}
               </h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                Directly routed to SEBI-registered analysts with priority SLA.
+                {c.formSubtitle}
               </p>
             </div>
 
@@ -261,7 +265,7 @@ const Contact = () => {
                 ) : (
                   <>
                     <Send size={15} />
-                    <span>Dispatch to Research Desk</span>
+                    <span>{c.submitBtnText}</span>
                   </>
                 )}
               </button>

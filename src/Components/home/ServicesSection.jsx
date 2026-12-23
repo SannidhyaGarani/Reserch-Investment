@@ -7,46 +7,7 @@ import {
   ArrowUpRight, Zap, BarChart3,
   Coins, Layers, ChevronRight, Sparkles, TrendingUp
 } from 'lucide-react';
-
-// Default fallback services if Firestore has not seeded yet or is offline
-const DEFAULT_SERVICES = [
-  {
-    id: "index-options",
-    title: "Index Options Precision",
-    shortDesc: "High-probability intraday signals on NIFTY & BANK NIFTY based on institutional order flow, volume profiles, and Greek shifts.",
-    risk: "High Alpha (Defined Risk)",
-    horizon: "Intraday (Exit by 3:15 PM)",
-    rr: "1:2.4 R:R",
-    category: "options"
-  },
-  {
-    id: "equity-cash",
-    title: "Equity Cash & Delivery",
-    shortDesc: "Calculated swing and positional research for fundamental wealth growth. No leverage risk, pure multi-day upside setups.",
-    risk: "Controlled / Low-Moderate",
-    horizon: "2 - 15 Trading Days",
-    rr: "1:2.8 R:R",
-    category: "cash"
-  },
-  {
-    id: "stock-options",
-    title: "Stock Options Momentum",
-    shortDesc: "Directional breakouts in high-beta F&O stocks with strict stop-losses and targeted multi-target profit booking strategies.",
-    risk: "Dynamic Alpha",
-    horizon: "1 - 3 Days (Expiry Aligned)",
-    rr: "1:2.5 R:R",
-    category: "options"
-  },
-  {
-    id: "index-futures",
-    title: "Index & Stock Futures",
-    shortDesc: "Momentum tracking for directional derivative traders looking to capitalize on aggressive trend days and institutional block sweeps.",
-    risk: "High Conviction",
-    horizon: "Intraday & Positional",
-    rr: "1:2.2 R:R",
-    category: "futures"
-  }
-];
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const getBadgeTheme = (title = '', idx = 0) => {
   const t = title.toLowerCase();
@@ -81,6 +42,9 @@ const getBadgeTheme = (title = '', idx = 0) => {
 };
 
 const ServicesSection = () => {
+  const { content } = useSiteContent();
+  const s = content.servicesSection;
+  const fallbackServices = Array.isArray(s.defaultServices) ? s.defaultServices : [];
   const [services, setServices] = useState([]);
   const [filter, setFilter] = useState('all');
   const navigate = useNavigate();
@@ -94,19 +58,21 @@ const ServicesSection = () => {
         if (data.length > 0) {
           setServices(data);
         } else {
-          setServices(DEFAULT_SERVICES);
+          setServices([]);
         }
       } catch (err) {
         console.error("Error loading services", err);
-        setServices(DEFAULT_SERVICES);
+        setServices([]);
       }
     };
     fetchServices();
   }, []);
 
-  const filteredServices = services.filter(s => {
+  const displayedServices = services.length > 0 ? services : fallbackServices;
+
+  const filteredServices = displayedServices.filter(item => {
     if (filter === 'all') return true;
-    const t = (s.title + ' ' + (s.category || '')).toLowerCase();
+    const t = ((item.title || '') + ' ' + (item.category || '')).toLowerCase();
     if (filter === 'options') return t.includes('option');
     if (filter === 'cash') return t.includes('cash') || t.includes('equity');
     if (filter === 'futures') return t.includes('future');
@@ -122,19 +88,19 @@ const ServicesSection = () => {
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
               <Layers size={14} />
-              <span>Research Desks &amp; Analyst Modules</span>
+              <span>{s.eyebrow}</span>
             </div>
 
             <h2
               className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-[1.2]"
               style={{ color: 'var(--text-primary)' }}
             >
-              Institutional Research For{' '}
-              <span className="text-[#2EB2B6]">Every Market Horizon.</span>
+              {s.headingStart}{' '}
+              <span className="text-[#2EB2B6]">{s.headingHighlight}</span>
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              A complete institutional-grade toolkit — formatted specifically for Indian retail traders seeking disciplined risk management.
+              {s.subtitle}
             </p>
           </div>
 
@@ -242,24 +208,24 @@ const ServicesSection = () => {
             </div>
             <div>
               <h4 className="text-base font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                Need a customized institutional research desk?
+                {s.ctaBannerTitle}
               </h4>
               <p className="text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
-                Speak directly with our senior research analysts regarding your portfolio scope.
+                {s.ctaBannerDesc}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              to="/services"
+              to={s.primaryBtnLink || "/services"}
               className="px-5 py-3 rounded-full m-btn-teal text-xs sm:text-sm inline-flex items-center gap-1.5"
             >
-              <span>View All Desks</span>
+              <span>{s.primaryBtnText}</span>
               <ChevronRight size={15} />
             </Link>
             <Link
-              to="/contact"
+              to={s.secondaryBtnLink || "/contact"}
               className="px-5 py-3 rounded-full border text-xs sm:text-sm font-bold hover:border-[#2EB2B6] hover:text-[#0D9488] transition-colors"
               style={{
                 backgroundColor: 'var(--bg-paper)',
@@ -267,7 +233,7 @@ const ServicesSection = () => {
                 color: 'var(--text-primary)',
               }}
             >
-              Schedule Call
+              {s.secondaryBtnText}
             </Link>
           </div>
         </div>

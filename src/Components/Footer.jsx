@@ -14,8 +14,11 @@ import {
   FileText,
   Check
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const Footer = () => {
+  const { content } = useSiteContent();
+  const g = content.global;
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -56,28 +59,36 @@ const Footer = () => {
           {/* Brand Info Column */}
           <div className="lg:col-span-5 space-y-5">
             <Link to="/" className="flex items-center gap-3 group w-fit">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] p-[1.5px] shadow-md">
-                <div className="w-full h-full bg-[#090B2B] rounded-[10px] flex items-center justify-center">
-                  <div className="flex items-end gap-1 h-5">
-                    <span className="w-1 h-3 bg-[#2EB2B6] rounded-sm" />
-                    <span className="w-1 h-5 bg-[#00A76F] rounded-sm" />
-                    <span className="w-1 h-3.5 bg-[#6E74E6] rounded-sm" />
+              {g.logoUrl ? (
+                <img
+                  src={g.logoUrl}
+                  alt={`${g.brandPart1} ${g.brandPart2}`}
+                  className="w-10 h-10 rounded-xl object-contain"
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2EB2B6] to-[#6E74E6] p-[1.5px] shadow-md">
+                  <div className="w-full h-full bg-[#090B2B] rounded-[10px] flex items-center justify-center">
+                    <div className="flex items-end gap-1 h-5">
+                      <span className="w-1 h-3 bg-[#2EB2B6] rounded-sm" />
+                      <span className="w-1 h-5 bg-[#00A76F] rounded-sm" />
+                      <span className="w-1 h-3.5 bg-[#6E74E6] rounded-sm" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               <div>
                 <span className="text-xl font-extrabold font-barlow tracking-tight text-white">
-                  CAPITAL <span className="text-[#2EB2B6]">NOVA</span>
+                  {g.brandPart1} <span className="text-[#2EB2B6]">{g.brandPart2}</span>
                 </span>
                 <p className="text-[10px] font-mono-num text-[#2EB2B6] uppercase tracking-widest">
-                  SEBI Reg. Research Analyst • INH000009427
+                  SEBI Reg. Research Analyst • {g.sebiReg}
                 </p>
               </div>
             </Link>
 
             <p className="text-[13.5px] text-[#62748E] leading-[1.75] max-w-sm">
-              Empowering Indian retail market participants with institutional-grade quantitative research, disciplined risk management parameters, and transparent research execution.
+              {g.footerDescription}
             </p>
 
             {/* Multyfi-Style Verification Glass Pill */}
@@ -87,10 +98,10 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-[10px] leading-none text-[#62748E] font-semibold uppercase tracking-wider mb-1">
-                  SEBI Registered Research Analyst
+                  {g.footerBadgeLabel}
                 </p>
                 <p className="text-[11px] font-bold font-mono-num text-[#CAD5E2] leading-tight">
-                  Reg No: INH000009427 • BASL #1155
+                  Reg No: {g.sebiReg} • BASL #{g.baslNo}
                 </p>
               </div>
             </div>
@@ -99,25 +110,25 @@ const Footer = () => {
             <div className="space-y-2 text-xs text-[#90A1B9] pt-1">
               <div className="flex items-center gap-2">
                 <Phone size={14} className="text-[#2EB2B6]" />
-                <span className="font-mono-num">+91 90986 93674 / +91 98272 16004</span>
+                <span className="font-mono-num">{g.phonePrimary}{g.phoneSecondary ? ` / ${g.phoneSecondary}` : ''}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={14} className="text-[#2EB2B6]" />
-                <span>support@capitalnova.com</span>
+                <span>{g.email}</span>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin size={14} className="text-[#2EB2B6] shrink-0 mt-0.5" />
-                <span>A-172 Kanak Avenue Colony, Lasudiya Mori, Indore (M.P.) 452010</span>
+                <span>{g.address}</span>
               </div>
             </div>
 
             {/* Socials */}
             <div className="flex items-center gap-2.5 pt-1">
               {[
-                { name: 'Twitter', icon: <Twitter size={15} />, href: '#' },
-                { name: 'LinkedIn', icon: <Linkedin size={15} />, href: '#' },
-                { name: 'YouTube', icon: <Youtube size={15} />, href: '#' },
-                { name: 'Telegram', icon: <Send size={15} />, href: '#' },
+                { name: 'Twitter', icon: <Twitter size={15} />, href: g.twitterUrl || '#' },
+                { name: 'LinkedIn', icon: <Linkedin size={15} />, href: g.linkedinUrl || '#' },
+                { name: 'YouTube', icon: <Youtube size={15} />, href: g.youtubeUrl || '#' },
+                { name: 'Telegram', icon: <Send size={15} />, href: g.telegramUrl || '#' },
               ].map((s, idx) => (
                 <a
                   key={idx}
@@ -175,8 +186,8 @@ const Footer = () => {
                 <span>Statutory Credentials</span>
               </div>
               <p className="text-[11px] text-[#90A1B9] font-mono-num leading-relaxed">
-                Registration No: <span className="text-white font-semibold">INH000009427</span> <br />
-                BASL Membership No: <span className="text-white font-semibold">1155</span>
+                Registration No: <span className="text-white font-semibold">{g.sebiReg}</span> <br />
+                BASL Membership No: <span className="text-white font-semibold">{g.baslNo}</span>
               </p>
             </div>
           </div>
@@ -191,14 +202,14 @@ const Footer = () => {
           </div>
 
           <p className="text-[12px] text-[#62748E] leading-relaxed">
-            Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. The securities quoted are for illustration only and are not recommendatory. Capital Nova does not manage client funds or offer guaranteed return schemes.
+            {g.footerDisclosure}
           </p>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#62748E]">
           <div>
-            © {currentYear} Capital Nova. All Rights Reserved.
+            © {currentYear} {g.copyrightText}
           </div>
 
           <div className="flex items-center gap-4">

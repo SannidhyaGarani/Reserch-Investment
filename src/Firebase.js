@@ -7,13 +7,13 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBlqVQMarcZuItpCKxiXG2CuWxDzOBML5U",
-  authDomain: "higrise-research.firebaseapp.com",
-  projectId: "higrise-research",
-  storageBucket: "higrise-research.firebasestorage.app",
-  messagingSenderId: "1044660592723",
-  appId: "1:1044660592723:web:c981fa78e42b07026366a6",
-  measurementId: "G-1339S3MP5E"
+  apiKey: "AIzaSyCLEffoyb32fJb_IzX6oVFls0pqBAPPvrI",
+  authDomain: "capital-nova-3aa5c.firebaseapp.com",
+  projectId: "capital-nova-3aa5c",
+  storageBucket: "capital-nova-3aa5c.firebasestorage.app",
+  messagingSenderId: "715776543782",
+  appId: "1:715776543782:web:e278ee14a4de1e2fd92ae7",
+  measurementId: "G-5F0LXPFJ50"
 };
 
 // Initialize Firebase

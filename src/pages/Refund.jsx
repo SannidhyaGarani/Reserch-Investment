@@ -4,14 +4,18 @@ import {
   RefreshCcw, ShieldCheck, AlertCircle,
   ClipboardList, CreditCard, HelpCircle
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const RefundPolicy = () => {
+  const { content } = useSiteContent();
+  const r = content.refund;
+
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Refund & Cancellation Policy"
-        subtitle="SEBI Mandated Fair Treatment & Refund Framework"
-        backgroundImage="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop"
+        title={r.heroTitle}
+        subtitle={r.heroSubtitle}
+        backgroundImage={r.heroImage}
       />
 
       <section className="pb-16 pt-12">
@@ -26,15 +30,9 @@ const RefundPolicy = () => {
                 Service Commitment &amp; No Guaranteed Returns
               </h4>
               <div className="space-y-3.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>
-                  Capital Nova is committed to providing objective, data-backed research. However, clients must recognize that{' '}
-                  <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
-                    we do not offer assured returns or a 100% win-rate guarantee on any research calls.
-                  </span>
-                </p>
-                <p>
-                  If for any reason you have concerns regarding strategy delivery, you may contact our compliance officer to discuss risk alignment and execution parameters.
-                </p>
+                {(Array.isArray(r.philosophyParagraphs) ? r.philosophyParagraphs : []).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
               </div>
             </div>
 
@@ -46,11 +44,11 @@ const RefundPolicy = () => {
                   General Subscription Conditions
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
-                  Before subscribing to any research service, clients must ensure that the research alert frequency, risk profile, and recommended capital parameters match their investment profile.
+                  {r.conditionsDesc}
                 </p>
               </div>
               <div className="p-4 m-card-ice rounded-xl text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                Terms mapped under SEBI (Research Analysts) Regulations, 2014.
+                {r.conditionsNote}
               </div>
             </div>
 
@@ -63,9 +61,9 @@ const RefundPolicy = () => {
                 Regulatory Suspension Protections
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>Capital Nova maintains active SEBI registration (INH000009427).</p>
+                <p>{r.suspensionDesc}</p>
                 <p className="text-[#00A76F] font-bold">
-                  In case of suspension or cancellation of SEBI registration for over 60 days, subscription fees shall be refunded to clients on a strict pro-rata basis for the unexpired period.
+                  {r.suspensionHighlight}
                 </p>
               </div>
             </div>
@@ -79,11 +77,9 @@ const RefundPolicy = () => {
                 Advance Fees &amp; Termination Protocols
               </h4>
               <div className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>
-                  Advance fees are accepted only up to statutory periods specified by SEBI circulars (capped at{' '}
-                  <span className="font-bold" style={{ color: 'var(--text-primary)' }}>one quarter</span>).
-                </p>
-                <p>In case of premature termination initiated by the firm or client due to regulatory cause, proportionate unexpired fees shall be processed within 15 working days.</p>
+                {(Array.isArray(r.advanceFeesParagraphs) ? r.advanceFeesParagraphs : []).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
               </div>
             </div>
 
@@ -103,12 +99,7 @@ const RefundPolicy = () => {
                 </div>
 
                 <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {[
-                    "Confirm research subscription duration and instrument segment.",
-                    "Review SEBI Investor Charter and Complaints redressal.",
-                    "Acknowledge that market investments carry risk.",
-                    "Complete mandatory KYC & Risk Profiling."
-                  ].map((item, idx) => (
+                  {(Array.isArray(r.checklistItems) ? r.checklistItems : []).map((item, idx) => (
                     <div key={idx} className="m-card-ice p-4 rounded-xl flex gap-3 items-start">
                       <RefreshCcw size={14} className="text-[#0D9488] mt-1 shrink-0" />
                       <p className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{item}</p>

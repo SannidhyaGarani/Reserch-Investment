@@ -4,8 +4,17 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../Firebase';
 import { CheckCircle2, CreditCard, ShieldCheck } from 'lucide-react';
 import PageHero from '../Components/PageHero';
+import { useSiteContent } from '../context/SiteContentContext';
+
+const formatPrice = (val, fallback) => {
+  if (!val) return fallback;
+  const s = String(val).trim();
+  return s.startsWith('₹') ? s : `₹${s}`;
+};
 
 const ServiceDetail = () => {
+  const { content } = useSiteContent();
+  const g = content.global;
   const { id } = useParams();
   const [service, setService] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -71,9 +80,9 @@ const ServiceDetail = () => {
   }
 
   const pricingTiers = service.pricing || [
-    { plan: "Monthly Access", price: "₹9,999", duration: "30 Days", desc: "Ideal for testing strategy confluence and risk parameters." },
-    { plan: "Quarterly Desk", price: "₹24,999", duration: "90 Days", desc: "Most popular choice for active swing and derivative traders.", popular: true },
-    { plan: "Annual Enterprise", price: "₹74,999", duration: "365 Days", desc: "Full calendar year access with dedicated onboarding." }
+    { plan: "Monthly Access", price: formatPrice(service.monthlyPrice, "₹9,999"), duration: "30 Days", desc: "Ideal for testing strategy confluence and risk parameters." },
+    { plan: "Quarterly Desk", price: formatPrice(service.quarterlyPrice, "₹24,999"), duration: "90 Days", desc: "Most popular choice for active swing and derivative traders.", popular: true },
+    { plan: service.halfYearlyPrice ? "Half Yearly Desk" : "Annual Enterprise", price: formatPrice(service.halfYearlyPrice, "₹74,999"), duration: service.halfYearlyPrice ? "180 Days" : "365 Days", desc: "Extended research desk access with dedicated onboarding." }
   ];
 
   return (
@@ -96,12 +105,12 @@ const ServiceDetail = () => {
           >
             <div className="flex items-center gap-2 text-xs font-mono-num text-[#0D9488] font-bold">
               <span className="w-2 h-2 rounded-full bg-[#2EB2B6]" />
-              <span className="uppercase">SEBI RA Module: INH000009427</span>
+              <span className="uppercase">SEBI RA Module: {g.sebiReg}</span>
             </div>
 
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-[#00A76F]/10 border border-[#00A76F]/25 text-[#00A76F] text-xs font-bold">
-                Target R:R 1:2.4+
+                Target {service.rr || "R:R 1:2.4+"}
               </span>
               <span className="px-3 py-1 rounded-full bg-[#0C68E9]/10 border border-[#0C68E9]/25 text-[#0C68E9] text-xs font-bold">
                 Official SMS Dispatch

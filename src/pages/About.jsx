@@ -4,28 +4,23 @@ import {
   ShieldCheck, TrendingUp, Target, Zap,
   Search, PieChart, Activity, Lock, Cpu
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+
+const PHILOSOPHY_ICONS = [Lock, Zap, Target, Activity];
+const PROCESS_ICONS = [Search, Cpu, PieChart, TrendingUp];
 
 const About = () => {
-  const philosophyPoints = [
-    { title: 'Capital Protection First', desc: 'Preserving trading equity always precedes profit generation.', icon: Lock },
-    { title: 'Selective Confluence', desc: 'Quality setups over quantity—we ruthlessly eliminate overtrading.', icon: Zap },
-    { title: 'Discipline Over Bias', desc: 'Quantitative rules beat human greed and fear across market cycles.', icon: Target },
-    { title: 'Calculated Consistency', desc: 'Long-term edge is engineered through process, never speculative luck.', icon: Activity },
-  ];
-
-  const processSteps = [
-    { title: 'Market Regime Analysis', desc: 'Assessing macro trend, volatility index (India VIX), and market breadth.', icon: Search, num: '01' },
-    { title: 'High-Confluence Filter', desc: 'Evaluating Open Interest clusters, VWAP support, and institutional block sweeps.', icon: Cpu, num: '02' },
-    { title: 'Risk Boundary Definition', desc: 'Determining immutable Stop-Loss and calculating minimum 1:2.4 R:R target.', icon: PieChart, num: '03' },
-    { title: 'Encrypted Broadcast', desc: 'Direct real-time SMS dispatch with precise entry parameters and updates.', icon: TrendingUp, num: '04' },
-  ];
+  const { content } = useSiteContent();
+  const a = content.aboutPage;
+  const philosophyPoints = Array.isArray(a.philosophyPoints) ? a.philosophyPoints : [];
+  const processSteps = Array.isArray(a.processSteps) ? a.processSteps : [];
 
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="About Capital Nova"
-        subtitle="SEBI Registered Financial Intelligence"
-        backgroundImage="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=2000"
+        title={a.heroTitle}
+        subtitle={a.heroSubtitle}
+        backgroundImage={a.heroImage}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 space-y-20">
@@ -35,29 +30,29 @@ const About = () => {
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
               <ShieldCheck size={14} />
-              <span>Who We Are</span>
+              <span>{a.eyebrow}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold font-barlow tracking-tight leading-[1.15]" style={{ color: 'var(--text-primary)' }}>
-              Bridging the divide between{' '}
-              <span className="text-[#2EB2B6]">complex institutional data &amp; retail execution.</span>
+              {a.headingStart}{' '}
+              <span className="text-[#2EB2B6]">{a.headingHighlight}</span>
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Founded with an uncompromising mission to professionalize Indian retail trading, Capital Nova provides equity cash, index derivatives, and stock option research services. Our methodology is rooted in quantitative order flow, mathematical risk parameters, and disciplined execution.
+              {a.narrative}
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2">
               <div className="p-5 rounded-2xl m-card-ice">
-                <div className="text-2xl font-extrabold font-barlow text-[#0D9488]">10+ Years</div>
+                <div className="text-2xl font-extrabold font-barlow text-[#0D9488]">{a.stat1Value}</div>
                 <div className="text-xs font-medium mt-1" style={{ color: 'var(--text-muted)' }}>
-                  Capital Market Research Experience
+                  {a.stat1Label}
                 </div>
               </div>
               <div className="p-5 rounded-2xl m-card-ice">
-                <div className="text-2xl font-extrabold font-barlow text-[#00A76F]">100% Regulated</div>
+                <div className="text-2xl font-extrabold font-barlow text-[#00A76F]">{a.stat2Value}</div>
                 <div className="text-xs font-medium mt-1" style={{ color: 'var(--text-muted)' }}>
-                  SEBI Registration INH000009427
+                  {a.stat2Label}
                 </div>
               </div>
             </div>
@@ -66,8 +61,8 @@ const About = () => {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-[28px] m-card m-top-accent p-2.5 overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"
-                alt="Lead Research Analyst"
+                src={a.analystImage}
+                alt={a.analystRole}
                 className="w-full aspect-square object-cover rounded-[22px]"
               />
               <div
@@ -78,13 +73,13 @@ const About = () => {
                 }}
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#0D9488] block mb-0.5">
-                  Lead Research Analyst
+                  {a.analystRole}
                 </span>
                 <h4 className="text-lg font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-                  Capital Nova
+                  {a.analystName}
                 </h4>
                 <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                  BASL Enrolment Member #1155
+                  {a.analystSub}
                 </p>
               </div>
             </div>
@@ -98,16 +93,16 @@ const About = () => {
               Core Principles
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-              The Capital Nova Trading Philosophy
+              {a.philosophyTitle}
             </h3>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              Our operational compass that dictates every single market recommendation.
+              {a.philosophySubtitle}
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {philosophyPoints.map((item, i) => {
-              const Icon = item.icon;
+              const Icon = PHILOSOPHY_ICONS[i % PHILOSOPHY_ICONS.length];
               return (
                 <div key={i} className="p-6 rounded-[20px] m-card-soft group">
                   <div className="w-12 h-12 rounded-2xl bg-[#2EB2B6]/12 border border-[#2EB2B6]/25 text-[#0D9488] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
@@ -132,16 +127,16 @@ const About = () => {
               Structured Methodology
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold font-barlow" style={{ color: 'var(--text-primary)' }}>
-              How We Generate Research Calls
+              {a.processTitle}
             </h3>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              A rigorous 4-stage filter ensures that only institutional-quality trade setups make it to your screen.
+              {a.processSubtitle}
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {processSteps.map((step, idx) => {
-              const Icon = step.icon;
+              const Icon = PROCESS_ICONS[idx % PROCESS_ICONS.length];
               return (
                 <div key={idx} className="p-5 rounded-2xl m-card-ice relative">
                   <div className="text-2xl font-mono-num font-extrabold text-[#2EB2B6]/40 mb-3">

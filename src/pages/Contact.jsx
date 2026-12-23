@@ -6,8 +6,12 @@ import {
 } from 'lucide-react';
 import { db } from '../Firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const Contact = () => {
+  const { content } = useSiteContent();
+  const cp = content.contactPage;
+  const g = content.global;
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -39,9 +43,9 @@ const Contact = () => {
         timestamp: serverTimestamp(),
       });
 
-      const whatsappMessage = `Hello, I have an inquiry for Capital Nova:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
+      const whatsappMessage = `Hello, I have an inquiry for ${g.brandPart1} ${g.brandPart2}:\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Inquiry:* ${formData.message}`;
       const encodedMessage = encodeURIComponent(whatsappMessage);
-      const whatsappUrl = `https://wa.me/919098693674?text=${encodedMessage}`;
+      const whatsappUrl = `https://wa.me/${g.whatsappNumber}?text=${encodedMessage}`;
 
       setSuccess(true);
       setFormData({ fullName: '', phone: '', email: '', message: '' });
@@ -61,9 +65,9 @@ const Contact = () => {
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Contact Research Desk"
-        subtitle="Direct Access to SEBI Registered Analysts"
-        backgroundImage="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+        title={cp.heroTitle}
+        subtitle={cp.heroSubtitle}
+        backgroundImage={cp.heroImage}
       />
 
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -74,16 +78,16 @@ const Contact = () => {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 <Headphones size={14} />
-                <span>Research Support</span>
+                <span>{cp.eyebrow}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold font-barlow tracking-tight leading-tight" style={{ color: 'var(--text-primary)' }}>
-                Let&apos;s Discuss Your{' '}
-                <span className="text-[#2EB2B6]">Trading Objectives.</span>
+                {cp.headingStart}{' '}
+                <span className="text-[#2EB2B6]">{cp.headingHighlight}</span>
               </h2>
 
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Whether you need assistance choosing between derivative and cash equity research or require compliance documentation, our team is at your disposal.
+                {cp.subtitle}
               </p>
             </div>
 
@@ -94,7 +98,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: 'var(--text-muted)' }}>Direct Lines</h4>
-                  <p className="font-mono-num font-bold text-base" style={{ color: 'var(--text-primary)' }}>+91 90986 93674 / +91 98272 16004</p>
+                  <p className="font-mono-num font-bold text-base" style={{ color: 'var(--text-primary)' }}>{g.phonePrimary}{g.phoneSecondary ? ` / ${g.phoneSecondary}` : ''}</p>
                 </div>
               </div>
 
@@ -104,7 +108,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: 'var(--text-muted)' }}>Official Email</h4>
-                  <p className="font-bold text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>support@capitalnova.com</p>
+                  <p className="font-bold text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>{g.email}</p>
                 </div>
               </div>
 
@@ -115,7 +119,7 @@ const Contact = () => {
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: 'var(--text-muted)' }}>Registered Address</h4>
                   <p className="font-medium text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    A-172 Kanak Avenue Colony, Lasudiya Mori, Indore, Madhya Pradesh 452010
+                    {g.address}
                   </p>
                 </div>
               </div>
@@ -123,17 +127,17 @@ const Contact = () => {
 
             <div className="p-4 rounded-2xl m-card-ice flex items-center gap-3 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
               <Clock size={16} className="text-[#0D9488] shrink-0" />
-              <span>Desk Hours: Mon - Fri 9:00 AM - 6:00 PM IST</span>
+              <span>Desk Hours: {g.deskHours}</span>
             </div>
           </div>
 
           {/* Form */}
           <div className="lg:col-span-7 rounded-[28px] m-card m-top-accent p-7 sm:p-10">
             <h3 className="text-2xl font-extrabold font-barlow mb-1.5" style={{ color: 'var(--text-primary)' }}>
-              Send Direct Message
+              {cp.formTitle}
             </h3>
             <p className="text-xs mb-7" style={{ color: 'var(--text-muted)' }}>
-              Receive priority callback from a registered research analyst.
+              {cp.formSubtitle}
             </p>
 
             {errorMessage && (
@@ -218,7 +222,7 @@ const Contact = () => {
                 ) : (
                   <>
                     <Send size={15} />
-                    <span>Send Research Inquiry</span>
+                    <span>{cp.submitBtnText}</span>
                   </>
                 )}
               </button>

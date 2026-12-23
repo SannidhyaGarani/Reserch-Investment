@@ -1,34 +1,12 @@
 import React from 'react';
 import { Star, Quote } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 const Testimonials = () => {
-  const reviews = [
-    {
-      name: "Arjun Mehta",
-      role: "Portfolio Investor",
-      badge: "Verified Client",
-      img: "https://i.pravatar.cc/150?u=arjun",
-      text: "The Index Option calls are incredibly precise. I've been following Capital Nova's research for 2 years, and the risk management is top-notch.",
-      rating: 5
-    },
-    {
-      name: "Sneha Kapoor",
-      role: "Day Trader",
-      badge: "Index & Swing Desk",
-      img: "https://i.pravatar.cc/150?u=sneha",
-      text: "Capital Nova changed how I look at market trends. Their institutional-grade analysis is far superior to regular telegram tips.",
-      rating: 5
-    },
-    {
-      name: "Rahul Verma",
-      role: "Equity Trader",
-      badge: "Cash Research",
-      img: "https://i.pravatar.cc/150?u=rahul",
-      text: "Highly transparent service. Unlike others, they are honest about stop-losses, and their risk-reward management is genuinely institutional-grade.",
-      rating: 5
-    }
-  ];
+  const { content } = useSiteContent();
+  const t = content.testimonials;
+  const reviews = Array.isArray(t.items) ? t.items : [];
 
   return (
     <section className="py-16 md:py-20 m-section-subtle relative">
@@ -38,13 +16,13 @@ const Testimonials = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488] block">
-              Client Experiences
+              {t.eyebrow}
             </span>
             <h2
               className="text-2xl sm:text-3xl md:text-[40px] font-extrabold font-barlow tracking-[-0.02em] leading-tight"
               style={{ color: 'var(--text-primary)' }}
             >
-              What Our <span className="text-[#2EB2B6]">Clients Say</span>
+              {t.headingStart} <span className="text-[#2EB2B6]">{t.headingHighlight}</span>
             </h2>
           </div>
 
@@ -61,7 +39,7 @@ const Testimonials = () => {
               ))}
             </div>
             <span className="text-xs font-extrabold" style={{ color: 'var(--text-primary)' }}>
-              4.9 / 5 Average Rating
+              {t.ratingLabel}
             </span>
           </div>
         </div>
@@ -80,7 +58,7 @@ const Testimonials = () => {
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex gap-1">
-                    {[...Array(user.rating)].map((_, idx) => (
+                    {[...Array(Math.max(1, Math.min(5, Number(user.rating) || 5)))].map((_, idx) => (
                       <Star key={idx} size={15} className="fill-[#FFB900] text-[#FFB900]" />
                     ))}
                   </div>

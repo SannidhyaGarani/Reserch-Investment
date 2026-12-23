@@ -4,14 +4,24 @@ import {
   Shield, Target, Eye, Briefcase,
   Scale, MessageSquare, CheckCircle2, XCircle
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+
+const LEVEL_STYLES = [
+  { badgeCls: "text-[#0D9488] bg-[#2EB2B6]/12", icon: MessageSquare, iconCls: "text-[#2EB2B6]", cardCls: "m-card-soft" },
+  { badgeCls: "text-[#6E74E6] bg-[#6E74E6]/12", icon: Scale, iconCls: "text-[#6E74E6]", cardCls: "m-card-soft" },
+  { badgeCls: "text-[#00A76F] bg-[#00A76F]/12", icon: Shield, iconCls: "text-[#00A76F]", cardCls: "m-card-ice border-2 border-[#2EB2B6]" },
+];
 
 const InvestorCharter = () => {
+  const { content } = useSiteContent();
+  const ic = content.investorCharter;
+
   return (
     <main id="main-content" className="m-section-default min-h-screen pb-20">
       <PageHero
-        title="Investor Charter"
-        subtitle="Your Rights & Our Responsibilities under SEBI Regulations"
-        backgroundImage="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop"
+        title={ic.heroTitle}
+        subtitle={ic.heroSubtitle}
+        backgroundImage={ic.heroImage}
       />
 
       {/* 1. Vision & Mission Section */}
@@ -22,7 +32,7 @@ const InvestorCharter = () => {
               <Eye size={30} className="text-[#2EB2B6] mb-5" />
               <h3 className="text-xs uppercase tracking-widest text-[#0D9488] mb-2 font-bold">Our Vision</h3>
               <p className="text-2xl font-extrabold font-barlow leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                Invest with knowledge &amp; safety.
+                {ic.vision}
               </p>
             </div>
 
@@ -30,7 +40,7 @@ const InvestorCharter = () => {
               <Target size={30} className="text-[#6E74E6] mb-5" />
               <h3 className="text-xs uppercase tracking-widest text-[#6E74E6] mb-2 font-bold">Our Mission</h3>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Every investor should be able to invest in right investment products based on their needs, manage and monitor them to meet their goals, access reports and enjoy financial wellness.
+                {ic.mission}
               </p>
             </div>
           </div>
@@ -48,7 +58,7 @@ const InvestorCharter = () => {
                 Business <span className="text-[#2EB2B6]">Transacted</span>
               </h2>
               <p className="text-sm max-w-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Core operations and obligations of the Research Analyst with respect to retail market participants.
+                {ic.businessSubtitle}
               </p>
 
               <div className="p-5 m-card-ice rounded-2xl flex gap-4 items-center">
@@ -63,17 +73,9 @@ const InvestorCharter = () => {
             </div>
 
             <div className="lg:col-span-7 space-y-3">
-              {[
-                "To publish research report based on the research activities of the RA.",
-                "To provide an independent unbiased view on securities.",
-                "To offer unbiased recommendations, disclosing financial interests in recommended securities.",
-                "To provide research recommendations, based on analysis of publicly available information and observations.",
-                "To conduct an audit annually.",
-                "To ensure that all advertisements are in adherence to the Advertisement Code for Research Analysts.",
-                "To maintain records of interactions with all clients including prospective clients."
-              ].map((text, idx) => (
+              {(Array.isArray(ic.businessItems) ? ic.businessItems : []).map((text, idx) => (
                 <div key={idx} className="p-4 m-card-soft rounded-2xl flex gap-3.5 items-start">
-                  <span className="text-[#0D9488] font-mono-num font-bold text-xs shrink-0 mt-0.5">0{idx + 1}.</span>
+                  <span className="text-[#0D9488] font-mono-num font-bold text-xs shrink-0 mt-0.5">{String(idx + 1).padStart(2, '0')}.</span>
                   <p className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>{text}</p>
                 </div>
               ))}
@@ -100,8 +102,9 @@ const InvestorCharter = () => {
                   <div className="w-2 h-2 rounded-full bg-[#2EB2B6]" /> Client Onboarding Protocols
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Sharing of terms and conditions of research services.</li>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Completing mandatory KYC of fee paying clients.</li>
+                  {(Array.isArray(ic.onboardingItems) ? ic.onboardingItems : []).map((item, idx) => (
+                    <li key={idx} className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> {item}</li>
+                  ))}
                 </ul>
               </div>
 
@@ -110,10 +113,9 @@ const InvestorCharter = () => {
                   <div className="w-2 h-2 rounded-full bg-[#2EB2B6]" /> Disclosures &amp; Ethics
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  <p className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Disclose all material information for informed decisions.</p>
-                  <p className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Disclose extent of Artificial Intelligence tools used.</p>
-                  <p className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Treat all clients with honesty, integrity &amp; no discrimination.</p>
-                  <p className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> Maintain high data privacy rights and full confidentiality.</p>
+                  {(Array.isArray(ic.ethicsItems) ? ic.ethicsItems : []).map((item, idx) => (
+                    <p key={idx} className="flex gap-2 items-start"><CheckCircle2 size={15} className="text-[#00A76F] shrink-0 mt-0.5" /> {item}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -135,32 +137,20 @@ const InvestorCharter = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-7 m-card-soft rounded-3xl">
-              <span className="text-[11px] font-bold text-[#0D9488] bg-[#2EB2B6]/12 px-3 py-1 rounded-full mb-4 inline-block">Level 01</span>
-              <MessageSquare className="text-[#2EB2B6] mb-4" size={24} />
-              <h4 className="text-lg font-extrabold font-barlow mb-2" style={{ color: 'var(--text-primary)' }}>Reach Out to RA</h4>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Approach the concerned Research Analyst directly. Grievances will be addressed immediately, or definitely within 21 days of receipt.
-              </p>
-            </div>
-
-            <div className="p-7 m-card-soft rounded-3xl">
-              <span className="text-[11px] font-bold text-[#6E74E6] bg-[#6E74E6]/12 px-3 py-1 rounded-full mb-4 inline-block">Level 02</span>
-              <Scale className="text-[#6E74E6] mb-4" size={24} />
-              <h4 className="text-lg font-extrabold font-barlow mb-2" style={{ color: 'var(--text-primary)' }}>SCORES 2.0 or RAASB</h4>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                If not satisfied, file a complaint on SEBI&apos;s SCORES 2.0 portal or directly email RAASB for structured regulatory intervention.
-              </p>
-            </div>
-
-            <div className="p-7 m-card-ice border-2 border-[#2EB2B6] rounded-3xl">
-              <span className="text-[11px] font-bold text-[#00A76F] bg-[#00A76F]/12 px-3 py-1 rounded-full mb-4 inline-block">Level 03</span>
-              <Shield className="text-[#00A76F] mb-4" size={24} />
-              <h4 className="text-lg font-extrabold font-barlow mb-2" style={{ color: 'var(--text-primary)' }}>SMARTODR Platform</h4>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Opt to file the complaint on the SMARTODR platform for resolutions driven through transparent online conciliation or arbitration.
-              </p>
-            </div>
+            {(Array.isArray(ic.levels) ? ic.levels : []).map((lvl, idx) => {
+              const st = LEVEL_STYLES[idx % LEVEL_STYLES.length];
+              const Icon = st.icon;
+              return (
+                <div key={idx} className={`p-7 ${st.cardCls} rounded-3xl`}>
+                  <span className={`text-[11px] font-bold ${st.badgeCls} px-3 py-1 rounded-full mb-4 inline-block`}>{lvl.badge}</span>
+                  <Icon className={`${st.iconCls} mb-4`} size={24} />
+                  <h4 className="text-lg font-extrabold font-barlow mb-2" style={{ color: 'var(--text-primary)' }}>{lvl.title}</h4>
+                  <p className="text-xs leading-relaxed" style={{ color: idx === 2 ? 'var(--text-secondary)' : 'var(--text-muted)' }}>
+                    {lvl.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -177,16 +167,7 @@ const InvestorCharter = () => {
               </div>
 
               <div className="space-y-2.5">
-                {[
-                  "Right to Privacy and Confidentiality",
-                  "Right to Transparent Practices and Fair Treatment",
-                  "Right to Adequate Information and Continuing Disclosures",
-                  "Right to Fair & True Advertisements",
-                  "Right to Awareness about Service Parameters and Turnaround Times",
-                  "Right to be Heard and have Satisfactory Grievance Redressal",
-                  "Right to Exit from Financial products or services according to agreed terms",
-                  "Right to access services in a suitable manner even if differently abled"
-                ].map((right, idx) => (
+                {(Array.isArray(ic.rights) ? ic.rights : []).map((right, idx) => (
                   <div key={idx} className="flex gap-3 items-center p-3.5 m-card-soft rounded-xl text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
                     <CheckCircle2 size={16} className="text-[#2EB2B6] shrink-0" />
                     <span>{right}</span>
@@ -204,20 +185,18 @@ const InvestorCharter = () => {
               <div className="p-6 rounded-3xl bg-[#00A76F]/[0.08] border border-[#00A76F]/25 space-y-3">
                 <h4 className="font-bold text-[#00A76F] text-sm">The Do&apos;s</h4>
                 <ul className="space-y-2 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={14} className="text-[#00A76F] shrink-0 mt-0.5" /> Always deal with SEBI Registered Research Analysts.</li>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={14} className="text-[#00A76F] shrink-0 mt-0.5" /> Pay Research Analysts through secure banking channels only.</li>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={14} className="text-[#00A76F] shrink-0 mt-0.5" /> Clear all doubts before acting on recommendations.</li>
-                  <li className="flex gap-2 items-start"><CheckCircle2 size={14} className="text-[#00A76F] shrink-0 mt-0.5" /> Inform SEBI about RAs offering assured returns.</li>
+                  {(Array.isArray(ic.dos) ? ic.dos : []).map((item, idx) => (
+                    <li key={idx} className="flex gap-2 items-start"><CheckCircle2 size={14} className="text-[#00A76F] shrink-0 mt-0.5" /> {item}</li>
+                  ))}
                 </ul>
               </div>
 
               <div className="p-6 rounded-3xl bg-[#FF5630]/[0.08] border border-[#FF5630]/25 space-y-3">
                 <h4 className="font-bold text-[#FF5630] text-sm">The Don&apos;ts</h4>
                 <ul className="space-y-2 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  <li className="flex gap-2 items-start"><XCircle size={14} className="text-[#FF5630] shrink-0 mt-0.5" /> Do not provide funds for investment to the Research Analyst.</li>
-                  <li className="flex gap-2 items-start"><XCircle size={14} className="text-[#FF5630] shrink-0 mt-0.5" /> Don&apos;t fall prey to luring advertisements or market rumors.</li>
-                  <li className="flex gap-2 items-start"><XCircle size={14} className="text-[#FF5630] shrink-0 mt-0.5" /> Do not get attracted to limited period discounts or gifts.</li>
-                  <li className="flex gap-2 items-start"><XCircle size={14} className="text-[#FF5630] shrink-0 mt-0.5" /> Do not share trading/bank login credentials or passwords.</li>
+                  {(Array.isArray(ic.donts) ? ic.donts : []).map((item, idx) => (
+                    <li key={idx} className="flex gap-2 items-start"><XCircle size={14} className="text-[#FF5630] shrink-0 mt-0.5" /> {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>

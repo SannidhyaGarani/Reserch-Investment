@@ -1,18 +1,11 @@
 import React from 'react';
 import { TrendingUp, TrendingDown, ShieldCheck } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const MarketTicker = () => {
-  const tickerItems = [
-    { symbol: "NIFTY 50", value: "24,852.15", change: "+118.40", pct: "+0.48%", up: true },
-    { symbol: "BANK NIFTY", value: "53,190.80", change: "+384.20", pct: "+0.73%", up: true },
-    { symbol: "SENSEX", value: "81,560.40", change: "+320.10", pct: "+0.39%", up: true },
-    { symbol: "FIN NIFTY", value: "24,120.55", change: "+142.10", pct: "+0.59%", up: true },
-    { symbol: "MIDCP NIFTY", value: "13,240.90", change: "+108.30", pct: "+0.82%", up: true },
-    { symbol: "INDIA VIX", value: "12.18", change: "-0.42", pct: "-3.33%", up: false },
-    { symbol: "RELIANCE", value: "1,284.50", change: "+14.20", pct: "+1.12%", up: true },
-    { symbol: "HDFCBANK", value: "1,745.00", change: "+18.80", pct: "+1.09%", up: true },
-    { symbol: "INFY", value: "1,890.30", change: "-8.40", pct: "-0.44%", up: false },
-  ];
+  const { content } = useSiteContent();
+  const g = content.global;
+  const tickerItems = Array.isArray(g.tickerItems) ? g.tickerItems : [];
 
   return (
     <div
@@ -34,7 +27,7 @@ const MarketTicker = () => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A76F]" />
           </span>
           <span className="text-[10px] font-bold tracking-wider text-[#0D9488] uppercase">
-            NSE/BSE LIVE
+            {g.tickerLabel || "NSE/BSE LIVE"}
           </span>
         </div>
 
@@ -67,7 +60,7 @@ const MarketTicker = () => {
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <ShieldCheck size={13} className="text-[#2EB2B6]" />
-          <span>SEBI RA: INH000009427</span>
+          <span>SEBI RA: {g.sebiReg}</span>
         </div>
       </div>
     </div>

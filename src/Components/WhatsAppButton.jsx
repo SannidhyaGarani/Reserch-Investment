@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const WhatsAppButton = () => {
-  const whatsappNumber = "919098693674";
-  const message = "Hello Capital Nova Desk! I want to inquire about research services.";
+  const { content } = useSiteContent();
+  const g = content.global;
+  const whatsappNumber = g.whatsappNumber || "919098693674";
+  const message = g.whatsappMessage || "Hello Capital Nova Desk! I want to inquire about research services.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -25,7 +28,7 @@ const WhatsAppButton = () => {
       {/* Sleek Tooltip */}
       <div className="absolute right-full mr-3.5 px-3.5 py-2 rounded-xl m-card shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap text-xs font-bold hidden md:flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#00A76F] animate-pulse" />
-        <span>WhatsApp Research Desk</span>
+        <span>{g.whatsappTooltip || "WhatsApp Research Desk"}</span>
       </div>
     </motion.a>
   );
