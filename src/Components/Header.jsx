@@ -14,7 +14,7 @@ import { useSiteContent } from '../context/SiteContentContext';
 import MarketTicker from './MarketTicker';
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [services, setServices] = useState([]);
   const [isServicesHovered, setIsServicesHovered] = useState(false);
@@ -24,6 +24,13 @@ const Navbar = () => {
   const { content } = useSiteContent();
   const g = content.global;
   const location = useLocation();
+  const isOpen = openForPath === location.pathname;
+  const setIsOpen = (next) => {
+    setOpenForPath((prev) => {
+      const value = typeof next === 'function' ? next(prev === location.pathname) : next;
+      return value ? location.pathname : null;
+    });
+  };
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -64,17 +71,13 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change or Escape key, and lock background scroll
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
+  // Close mobile drawer on Escape key and lock background scroll while open
   useEffect(() => {
     if (!isOpen) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKey = (e) => {
-      if (e.key === 'Escape') setIsOpen(false);
+      if (e.key === 'Escape') setOpenForPath(null);
     };
     window.addEventListener('keydown', handleKey);
     return () => {
