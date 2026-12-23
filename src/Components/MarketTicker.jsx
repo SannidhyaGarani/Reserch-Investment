@@ -9,7 +9,7 @@ const MarketTicker = () => {
 
   return (
     <div
-      className="w-full border-b text-xs font-mono-num py-1.5 overflow-hidden select-none relative z-30 transition-colors"
+      className="w-full border-b text-[11px] sm:text-xs font-mono-num py-1 sm:py-1.5 overflow-hidden select-none relative z-30 transition-colors"
       style={{
         backgroundColor: 'var(--bg-paper)',
         borderColor: 'var(--border-subtle)',
@@ -33,7 +33,7 @@ const MarketTicker = () => {
 
         {/* Marquee Ticker */}
         <div className="flex-1 overflow-hidden relative">
-          <div className="animate-ticker flex items-center gap-8">
+          <div className="animate-ticker flex items-center gap-5 sm:gap-8">
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <div key={idx} className="flex items-center gap-2 shrink-0">
                 <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
